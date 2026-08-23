@@ -1,0 +1,2177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Évaluation formative — Comptabilité, Module 0 : rappels et prérequis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0f172a;
+  --navy-light: #1e293b;
+  --slate: #334155;
+  --slate-mid: #64748b;
+  --slate-light: #94a3b8;
+  --blue: #2563eb;
+  --blue-light: #3b82f6;
+  --blue-pale: #dbeafe;
+  --blue-bg: #eff6ff;
+  --green: #16a34a;
+  --green-pale: #dcfce7;
+  --red: #dc2626;
+  --red-pale: #fee2e2;
+  --orange: #ea580c;
+  --orange-pale: #fff7ed;
+  --white: #ffffff;
+  --gray-50: #f8fafc;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0;
+  --gray-300: #cbd5e1;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+  --radius: 8px;
+  --radius-lg: 12px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font-body);
+  background: var(--gray-100);
+  color: var(--navy);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- HEADER ---------- */
+#appHeader {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--white);
+  border-bottom: 1px solid var(--gray-200);
+  box-shadow: var(--shadow-sm);
+  display: none;
+}
+.header-inner {
+  max-width: 900px; margin: 0 auto;
+  padding: 12px 20px;
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.header-title { font-size: 14px; font-weight: 800; color: var(--navy); letter-spacing: -0.2px; }
+.header-sub { font-size: 12px; color: var(--slate-mid); font-weight: 500; }
+.header-right { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+.header-chip {
+  font-family: var(--font-mono); font-size: 13px; font-weight: 500;
+  background: var(--gray-100); color: var(--slate);
+  padding: 5px 10px; border-radius: var(--radius);
+}
+.progress-track { height: 4px; background: var(--gray-200); width: 100%; }
+.progress-fill { height: 4px; background: var(--blue); width: 0%; transition: width .35s ease; }
+
+/* ---------- LAYOUT ---------- */
+main { max-width: 900px; margin: 0 auto; padding: 28px 20px 80px; }
+.screen { display: none; }
+.card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 28px;
+}
+h1 { font-size: 25px; font-weight: 800; letter-spacing: -0.6px; margin-bottom: 6px; }
+h2 { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; margin-bottom: 10px; }
+.subtitle { color: var(--slate-mid); font-size: 14px; font-weight: 500; margin-bottom: 22px; }
+.rule { height: 1px; background: var(--gray-200); margin: 22px 0; }
+
+/* ---------- LOGIN ---------- */
+.brand-bar { height: 5px; background: linear-gradient(90deg, var(--navy) 0%, var(--blue) 100%); border-radius: 999px; margin-bottom: 22px; }
+.consignes { background: var(--blue-bg); border: 1px solid var(--blue-pale); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 22px; }
+.consignes ul { margin: 8px 0 0 18px; }
+.consignes li { font-size: 14px; color: var(--slate); margin-bottom: 6px; }
+.consignes strong { color: var(--navy); }
+label.field-label { display: block; font-size: 13px; font-weight: 600; color: var(--slate); margin-bottom: 6px; }
+input[type=email], input[type=text] {
+  font-family: var(--font-body); font-size: 15px;
+  padding: 12px 14px; border: 2px solid var(--gray-200);
+  border-radius: var(--radius); width: 100%; outline: none; color: var(--navy);
+  transition: border-color .15s;
+}
+input[type=email]:focus, input[type=text]:focus { border-color: var(--blue-light); }
+input:disabled, select:disabled { background: var(--gray-50); color: var(--slate-mid); }
+
+/* ---------- BUTTONS ---------- */
+.btn {
+  font-family: var(--font-body); font-size: 15px; font-weight: 600;
+  padding: 12px 22px; border: none; border-radius: var(--radius);
+  cursor: pointer; transition: background .15s, opacity .15s;
+}
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: #1d4ed8; }
+.btn-primary:disabled { background: var(--gray-300); cursor: not-allowed; }
+.btn-next { background: var(--navy); color: #fff; }
+.btn-next:hover { background: var(--navy-light); }
+.btn-ghost { background: var(--white); color: var(--slate-mid); border: 2px solid var(--gray-200); }
+.btn-ghost:hover { border-color: var(--gray-300); color: var(--slate); }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+
+/* ---------- QUESTIONS ---------- */
+.q-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.q-badge {
+  font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .8px;
+  background: var(--navy); color: #fff; padding: 5px 11px; border-radius: 999px;
+}
+.q-badge.ex { background: var(--blue); }
+.q-points { font-size: 12px; font-weight: 700; color: var(--slate-mid); margin-left: auto; }
+.q-part { font-size: 13px; font-weight: 700; color: var(--blue); margin-bottom: 8px; }
+.q-text { font-size: 16px; font-weight: 500; color: var(--navy); margin-bottom: 18px; }
+.q-context {
+  background: var(--gray-50); border-left: 4px solid var(--navy);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 16px 18px; margin-bottom: 18px; font-size: 14px; color: var(--slate);
+}
+.q-context strong { color: var(--navy); }
+.q-context ul { margin: 8px 0 0 18px; }
+.q-context li { margin-bottom: 5px; }
+.q-context .memo {
+  display: block; margin-top: 12px; padding-top: 10px;
+  border-top: 1px dashed var(--gray-300); font-size: 13px; color: var(--slate-mid);
+}
+
+/* ---------- RÉCAPITULATIF DES RÉPONSES DÉJÀ ENCODÉES ---------- */
+.recap {
+  border: 1px solid var(--gray-200); background: var(--white);
+  border-radius: var(--radius); padding: 14px 16px; margin-bottom: 18px;
+}
+.recap-h {
+  font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .7px;
+  color: var(--slate-mid); margin-bottom: 10px;
+}
+.recap-item { margin-bottom: 14px; }
+.recap-item:last-child { margin-bottom: 0; }
+.recap-title { font-size: 13px; font-weight: 700; color: var(--navy); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.recap-badge { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; padding: 2px 8px; border-radius: 999px; }
+.recap-badge.ok { background: var(--green-pale); color: #15803d; }
+.recap-badge.ko { background: var(--red-pale); color: var(--red); }
+.recap-badge.skip { background: var(--orange-pale); color: var(--orange); }
+.recap-table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 12.5px; }
+.recap-table td { border: 1px solid var(--gray-200); padding: 4px 8px; color: var(--slate); }
+.recap-table td.num { text-align: right; }
+.recap-line { font-family: var(--font-mono); font-size: 12.5px; color: var(--slate); }
+.recap-empty { font-size: 12.5px; color: var(--slate-light); font-style: italic; }
+
+/* QCM */
+.qcm-list { display: flex; flex-direction: column; gap: 10px; }
+.qcm-option {
+  display: flex; align-items: flex-start; gap: 12px;
+  border: 2px solid var(--gray-200); border-radius: var(--radius);
+  padding: 13px 15px; cursor: pointer; font-size: 15px; color: var(--slate);
+  transition: border-color .12s, background .12s;
+}
+.qcm-option:hover:not(.locked) { border-color: var(--blue-light); background: var(--blue-bg); }
+.qcm-option.selected { border-color: var(--blue); background: var(--blue-bg); color: var(--navy); font-weight: 500; }
+.qcm-option.locked { cursor: default; opacity: .75; }
+.qcm-letter {
+  flex: 0 0 26px; height: 26px; border-radius: 50%;
+  background: var(--gray-100); color: var(--slate-mid);
+  font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+}
+.qcm-option.selected .qcm-letter { background: var(--blue); color: #fff; }
+
+/* Champs */
+.numeric-wrap { display: flex; align-items: center; gap: 10px; }
+.amount-input, .account-input {
+  font-family: var(--font-mono); font-size: 15px;
+  padding: 11px 13px; border: 2px solid var(--gray-200); border-radius: var(--radius);
+  outline: none; color: var(--navy); width: 100%;
+}
+.amount-input { text-align: right; }
+.amount-input:focus, .account-input:focus { border-color: var(--blue-light); }
+.numeric-wrap .amount-input { max-width: 220px; }
+.unit { font-family: var(--font-mono); font-size: 15px; color: var(--slate-mid); font-weight: 500; }
+.calc-hint { font-size: 12px; color: var(--slate-light); margin-top: 8px; }
+select.form-select {
+  font-family: var(--font-body); font-size: 14px; font-weight: 500;
+  padding: 10px 12px; border: 2px solid var(--gray-200); border-radius: var(--radius);
+  background: #fff; color: var(--navy); outline: none; cursor: pointer; width: 100%;
+}
+select.form-select:focus { border-color: var(--blue-light); }
+
+/* Tableau d'écriture */
+.entry-table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+.entry-table th {
+  background: var(--navy-light); color: #fff; font-size: 12px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .5px; padding: 9px 12px; text-align: left;
+}
+.entry-table th.r { text-align: right; }
+.entry-table td { border: 1px solid var(--gray-200); padding: 7px 9px; vertical-align: middle; }
+.entry-table td:first-child { width: 44%; }
+.entry-hint { font-size: 12px; color: var(--slate-light); margin-top: 10px; }
+.sum-row {
+  display: flex; justify-content: flex-end; gap: 26px; margin-top: 10px;
+  font-family: var(--font-mono); font-size: 13px; font-weight: 500; color: var(--slate-mid);
+}
+.sum-row b { color: inherit; }
+
+/* Grille multi-champs */
+.impact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.impact-grid.wide { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.impact-cell { background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 11px 12px; }
+.impact-cell.field-ko { background: var(--red-pale); border-color: #fca5a5; }
+.impact-cell.field-ko .impact-label { color: var(--red); }
+.impact-cell.field-ko .impact-label::before { content: '✗ '; font-weight: 800; }
+.impact-label { font-size: 12.5px; font-weight: 700; color: var(--slate); margin-bottom: 7px; }
+
+/* Feedback */
+.feedback { margin-top: 18px; padding: 13px 16px; border-radius: var(--radius); font-size: 14px; font-weight: 600; display: none; }
+.feedback.ok { display: block; background: var(--green-pale); color: #15803d; border: 1px solid #86efac; }
+.feedback.ko { display: block; background: var(--red-pale); color: var(--red); border: 1px solid #fca5a5; }
+.feedback.warn { display: block; background: var(--orange-pale); color: var(--orange); border: 1px solid #fed7aa; }
+.attempts { font-size: 12px; font-weight: 600; color: var(--slate-mid); margin-top: 12px; }
+
+/* Transition & résumé */
+.big-score { font-size: 46px; font-weight: 800; letter-spacing: -1.5px; color: var(--navy); }
+.score-max { font-size: 18px; font-weight: 600; color: var(--slate-mid); }
+.score-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin: 24px 0; }
+.score-box { background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 16px 18px; }
+.score-box .label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: var(--slate-mid); margin-bottom: 6px; }
+.score-box .value { font-size: 24px; font-weight: 800; color: var(--navy); font-family: var(--font-mono); }
+.center { text-align: center; }
+.msg-error { color: var(--red); font-size: 14px; font-weight: 600; margin-top: 12px; display: none; }
+.loader { font-size: 14px; color: var(--slate-mid); font-weight: 500; margin-top: 12px; display: none; }
+@media (max-width: 600px) {
+  .card { padding: 20px 16px; }
+  h1 { font-size: 21px; }
+  .header-right { gap: 8px; }
+  .entry-table th, .entry-table td { padding: 6px; font-size: 13px; }
+  .impact-grid { grid-template-columns: 1fr 1fr; }
+  .impact-grid.wide { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header id="appHeader">
+  <div class="header-inner">
+    <div>
+      <div class="header-title">Comptabilité — Module 0 : rappels et prérequis</div>
+      <div class="header-sub" id="headerEmail"></div>
+    </div>
+    <div class="header-right">
+      <div class="header-chip" id="timer">00:00:00</div>
+    </div>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+</header>
+
+<main>
+
+  <!-- ============ ÉCRAN 1 — LOGIN ============ -->
+  <div id="screenLogin" class="screen" style="display:block">
+    <div class="card">
+      <div class="brand-bar"></div>
+      <h1>Évaluation formative — Module 0</h1>
+      <div class="subtitle">Bilan · compte de résultats · plan comptable · débit et crédit · écritures · TVA · clôture<br>
+      6<sup>e</sup> année Technicien / Technicienne en comptabilité — Institut Saint-Luc, Frameries</div>
+
+      <div class="consignes">
+        <strong>Comment ça se passe</strong>
+        <ul>
+          <li><strong>Partie 1 — Quiz théorique :</strong> 10 questions à choix multiple, 1 point chacune. <strong>Une seule réponse possible par question</strong> : réfléchis avant de valider.</li>
+          <li><strong>Partie 2 — Trois exercices pratiques :</strong> 40 points. Tu peux <strong>réessayer autant de fois que tu veux</strong>, et tu peux passer une question pour y revenir en classe.</li>
+          <li>Trois grands tableaux à compléter (exercice 3) font exception : tu as <strong>deux tentatives</strong>, et après la première, les cases mal remplies sont <strong>surlignées en rouge</strong> — sans la bonne réponse. Ces questions sont notées au nombre de réponses correctes.</li>
+          <li>Au fil de l'exercice, <strong>tes réponses déjà encodées te sont rappelées</strong> à l'écran, avec la mention « validée » ou « non validée » — mais jamais la correction : c'est à toi de retrouver l'erreur.</li>
+          <li>Pour les écritures : encode d'abord les comptes débités, puis les comptes crédités. <strong>L'ordre des lignes n'est pas pénalisé</strong>, mais le journal fait partie de la réponse.</li>
+          <li>Durée conseillée : <strong>70 à 80 minutes</strong>. Le chronomètre tourne, mais il ne te bloque pas.</li>
+          <li>Utilise les <strong>numéros de compte à 4 chiffres</strong> du plan comptable du cours. Point ou virgule acceptés pour les décimales, pas de séparateur de milliers.</li>
+          <li>Ton plan comptable, ta calculatrice et ton cours sont autorisés. C'est une évaluation <strong>formative</strong> : elle sert à repérer ce qui est acquis et ce qui doit encore être travaillé.</li>
+        </ul>
+      </div>
+
+      <label class="field-label" for="emailInput">Ton adresse e-mail scolaire</label>
+      <input type="email" id="emailInput" placeholder="prenom.nom@eleve.istlm.be" autocomplete="off" spellcheck="false">
+      <div class="msg-error" id="loginError"></div>
+      <div class="loader" id="loginLoader">Vérification en cours…</div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="startBtn">Commencer l'évaluation</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ÉCRAN 2 — DÉJÀ RÉALISÉE ============ -->
+  <div id="screenDone" class="screen">
+    <div class="card center">
+      <h1>Évaluation déjà réalisée</h1>
+      <p class="subtitle">Cette évaluation a déjà été complétée avec cette adresse e-mail.<br>
+      Elle ne peut être réalisée qu'une seule fois. Adresse-toi à ton professeur si tu penses qu'il s'agit d'une erreur.</p>
+    </div>
+  </div>
+
+  <!-- ============ ÉCRAN 2bis — VERROU FERMÉ ============ -->
+  <div id="screenLocked" class="screen">
+    <div class="card center">
+      <div style="font-size:44px;line-height:1;margin-bottom:10px">🔒</div>
+      <h1>Évaluation non disponible</h1>
+      <p class="subtitle">L'évaluation n'est pas ouverte actuellement.<br>
+      Attends les consignes de ton professeur.</p>
+    </div>
+  </div>
+
+  <!-- ============ ÉCRAN 3 — QUIZ ============ -->
+  <div id="screenQuiz" class="screen">
+    <div id="quizContent"></div>
+  </div>
+
+  <!-- ============ ÉCRAN 4 — TRANSITION ============ -->
+  <div id="screenTransition" class="screen">
+    <div class="card">
+      <div class="q-badge">Partie 1 terminée</div>
+      <h1 style="margin-top:14px">Place à la pratique</h1>
+      <p class="subtitle">Score du quiz théorique : <strong id="transitionScore"></strong> / 10</p>
+      <div class="rule"></div>
+      <h2>Partie 2 — Trois exercices pratiques (40 points)</h2>
+      <p style="font-size:15px;color:var(--slate);margin-bottom:14px">
+        <strong>Exercice 1 — BUROTOP SA (15 pts)</strong> : du classement des factures à la déclaration TVA du trimestre.<br>
+        <strong>Exercice 2 — GREENWOOD SA (15 pts)</strong> : de la constitution de la société au bilan final.<br>
+        <strong>Exercice 3 — Le grand classement (10 pts)</strong> : les classes du plan comptable, et chaque terme à sa place dans le bilan et le compte de résultats.
+      </p>
+      <div class="consignes">
+        <strong>Quatre différences avec le quiz</strong>
+        <ul>
+          <li>Tu peux <strong>réessayer</strong> une même question autant de fois que nécessaire.</li>
+          <li>Tu peux <strong>passer</strong> une question si tu bloques — mieux vaut avancer que rester coincé.</li>
+          <li>Chaque écriture demande d'abord de <strong>choisir le journal</strong> (JOD, JF, JA ou JV) : il fait partie de la réponse. L'ordre des lignes, lui, est libre.</li>
+          <li>Les questions s'enchaînent : <strong>tes réponses précédentes restent affichées</strong> pour t'aider à construire les suivantes.</li>
+          <li>Dans l'exercice 3, les trois grands tableaux te laissent <strong>deux tentatives</strong> : après la première, les cases fausses sont surlignées, à toi de retrouver la bonne réponse.</li>
+        </ul>
+      </div>
+      <div class="actions"><button class="btn btn-primary" onclick="startExercises()">Commencer les exercices →</button></div>
+    </div>
+  </div>
+
+  <!-- ============ ÉCRAN 5 — EXERCICES ============ -->
+  <div id="screenExercise" class="screen">
+    <div id="exerciseContent"></div>
+  </div>
+
+  <!-- ============ ÉCRAN 6 — RÉSUMÉ ============ -->
+  <div id="screenSummary" class="screen">
+    <div class="card center">
+      <div class="q-badge">Évaluation terminée</div>
+      <h1 style="margin-top:16px">Merci, c'est terminé !</h1>
+      <p class="subtitle">Tes réponses ont été enregistrées et transmises à ton professeur.</p>
+      <div class="big-score" id="totalScore">0</div>
+      <div class="score-max" id="totalMax">/ 50</div>
+      <div class="score-grid">
+        <div class="score-box"><div class="label">Quiz théorique</div><div class="value" id="quizScore">0/10</div></div>
+        <div class="score-box"><div class="label">Exercices pratiques</div><div class="value" id="exScore">0/40</div></div>
+        <div class="score-box"><div class="label">Temps total</div><div class="value" id="totalTime">00:00:00</div></div>
+      </div>
+      <div class="rule"></div>
+      <p style="font-size:14px;color:var(--slate)">La correction détaillée sera faite en classe : note les questions sur lesquelles tu as hésité, ce sont celles qui méritent d'être retravaillées.</p>
+    </div>
+  </div>
+
+</main>
+
+<script>
+// ============================================================
+// CONFIGURATION
+// ============================================================
+const CONFIG = {
+  SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbzff9KEtrF9aH2ajzRvpPmePXDjOzLeOjrqpxJRO5uSKsfAMlY24A39eWO2tXBvO-eu/exec',
+  APP_NAME: 'Module 0 Rappels',
+  NB_QUIZ: 10,
+  NB_EXERCICES: 19,
+  POINTS_MAX: 50
+};
+
+const STATE = {
+  email: '',
+  classe: '',
+  session: '',
+  timerInterval: null,
+  startTime: null,
+  elapsed: 0,
+  currentQuiz: 0,
+  currentEx: 0,
+  quizPoints: 0,
+  exPoints: 0,
+  quizAnswered: Array(CONFIG.NB_QUIZ).fill(false),
+  exAnswered: Array(CONFIG.NB_EXERCICES).fill(false),
+  exAttempts: Array(CONFIG.NB_EXERCICES).fill(0),
+  questionStartTime: 0,
+  answers: {}   // mémoire des réponses encodées, pour les rappels à l'écran
+};
+
+let selectedQuizOption = null;
+let selectedExOption = null;
+let quizStartTime = 0;
+let exStartTime = 0;
+
+// ============================================================
+// QUIZ (chiffré)
+// ============================================================
+const QUIZ = [
+  {
+    id: 'Q1',
+    text: 'R/Td84eoTWZ4T2nU.pRSPcfVMmwhSOEcJC4WkZys4j2dmosd7suKe+L7YkQCx3d6kx5T9nvCf4hbAuJ+0dvoEqP9MixPW752Oaah93aoG+qjM8eWaBJVBfRMw+oJhW3T39k2X6WrkVhZ1eGuSI8pVKZekpKtpAFibKB1xY9mDmilB426Qh3i/ffvowZj7SkpZc9QX9eegFj3i+La9lUrOC8KkNSfd0GaN699kZgFikh4WYt13afW0rExwkb4C7Hk2+ra6MTFr2/4=',
+    options: [
+      'ihaPAUTGUQ/8ttg2.qTTWYvlYMQaatHXt3dAmSkuzDCmr07Mzayn5lRmWy4M74cpJUM8ZEPshYibBzB0OVDeVL9U+UONJa50b7cbI94y87CvX88toRgHx6domeqNApxJ1QgTSbw+OAUn/cSh7',
+      'Qo7efPE1bia0a+/b.eDWFQGZumZf/effEvsHoCSL8JnXaYbUM/BaETqn2TX3ikA1YvTSBpX9K0czagytd4M86paFnTUrAX+psisRcf/KyE7Zd+I9/eDQtBK6JUTlP7oN8m5zOzp60c0J7',
+      'gEVMT5fBzwVpN7Or.3PWzRSzp46RBhDFK3jWKKbGg+BbybVfG1HlO9AFctLyBNPZtxDRghWAfIkjpnYK3QSIHQLfhOoU10GdjuZocZ1fJFAJfTF6spMr2amfu/p6vQI8X9Jk=',
+      '4G611cH/j6jyw4fw.DrwgDObGlz3E/DJsf6ZzVa6ZD2XywnW0JAPkhTaFPS7vhw18jYYn8y2LZKCCdam65G8i6nSI+8+Nrr6h91esElm3AcaYHeLIqW61Wnj10jrD1zbB'
+    ],
+    correct: 0,
+    points: 1
+  },
+  {
+    id: 'Q2',
+    text: '460SGRv0WdFRtPBH.qo+9rfl2jkbXELD3A7crxDMvG3nerD2DBGRZOr+VH0evJ/7tawb1/PnpBmxFDL2WnGDDXFQ4HBpsj/+KMr6/LsMTwYMz2O3nt5XwW1w62gyj5VU/wzbuWDoDZ4Gwy9Xa47+Q6y0dOfpq7JT1PVZjnOVNUkLKOZLH7uHmGt6yEg==',
+    options: [
+      'DC9WUe9zWrzgyLVG.iN72q1vef/b3alczM5HWzWkIKJSyUtQXGWF6ic4V3/uexdF7kSobmQP4jn6TdlHtTfQk+Sd2jU/j+o2zRo2vFCY0BWDiSLVB7zjqtA0L+jJOypjqws0hmjHJyjlCOUmenukk4SZO7txfqBydtvDBsd8nL+jRVNsF/zskcXgIW2sa',
+      'JCa7sWO5o/U3yoDe.ZZjqen5WuyoQLeKtR/HwuVfVc7jpwdH75vPuxz+tZcKw9RRPlORSoMM18xwzsWbScJGmTe5JfWSEIr94jShj++GG2zjR+qdM5TiwtvxbZYgmWLug/Xtw+z9BIApLbTn8k1U=',
+      'aLMaBvatVsr5UXef.cIVdVTcLjq/D4fREyjBDXivW6pYZRI4fX5aJ8ScK06xPYRZ34Hnqu2UBGZ7lRbM9Zmsrp5eGV4J+FCsQ5yp84SPkyWXWppRhNaKBvIED',
+      'V3a0Fdp8WmNmnxNW.aGRbwVPMBFmC+gzCreRkCJh1P2OaN90+Cf6Pv2RBDLBIaDBqmmbaMfTElXLw+y+lzMMSPJzsV8OcBrPXH/+RC9bbaQ=='
+    ],
+    correct: 0,
+    points: 1
+  },
+  {
+    id: 'Q3',
+    text: 'ZnycTwdQ/U3F+wME.Xu/3qDN+QJ89oFotxJqjTPnuPAMb0gYN8gCQDT3jiuIvVsRyZQuFIaBtzPc/R5PbnCctpFR9rzExlgAUQNzmouGz7QldDBPPL/rUiQjrkNotYNPBQcqzsXfpS7WtYXZJUkmLeFqooFWqmhbCM+TQyIP1mIW2Wws29TAuC5rJfTpftJUeXcHuUKgJhDmgGMleSs+GrSyaPW6FlMcT+OJvk2Bh8xZjE101uxa0NTNw8W3/aeFfCded7hdS654G4X/mE//2dn0rAjBRxsQfN9MF',
+    options: [
+      'kjnnSRVe+3iCvwE0.ptRKjSQZbEGXl/GDwqjE/dsA9nvov+9FC7WXYaGE2N2PJVvwVTnr8+hWtXPLhSwgl/QfJWTH/dq2i2NCs0ox2Ro+fShD94/Y+CzUiwiM6DeYohunBXeYv0uA+A==',
+      'loBjUvxdO/7KUgfy.DeaIXMkuUxZ5er2QEAtm0p6t6YHn/1mQ2iHf6CJuzMAKb8cZlPkHAL46zZMniOiJ5yIcTD+qE+4dxQPclJOCM3PCqMkodikXGw19T1PvTvbNfYpquKcVQnmuYSm2xpFaBQ==',
+      '8+BUXtIve/oqfIWJ.vRQbDW6p1kqdFMdbFE5AlVj51NOxtWok2IRUol7/6OHjcoehJv0Nn6iquxFoJjhy2Oy4z1xo0LrUmvBlxSW60U/afErJ6+gE3qb0dZRiDimqXSWZdA==',
+      '3qdvJ4J7Di8Uzgpw.t+5LHaJhtLfOOJv7soBmHevKrdgstSHbYLth/mgwY5U3EuH8wMqoTaGduGd86dDFe7tJiiqNkkeomxQUs0xTe+ePN7FK2HLryD8AiDS1cAOYyRXSEjfVqNBENUI6/A=='
+    ],
+    correct: 0,
+    points: 1
+  },
+  {
+    id: 'Q4',
+    text: '5tUVI1+LoYKfXpoW.Cbr/soxaHgnWhBLbDruTgpNPCbeb/KthBRyhta0w4x8YdFbjIoKpWz7NwI0eudMsf0ZC2pbKpudVy+mzv0X8rCrkE+ogYoQFVpMBt3vcR9fkt0V0MQy+njwqasdZAN6ahhOVDtI1YD8Jc2FbtmkPv1Iqs9vFRd0OelGoH7j+xhNDMYZjZ//qoUgJgRLWGgl52eFvew9G6I+PTdrzqasIHtJvznBLqPnoPjVOBr1RcsQBolGrY3Ixw6vg8Ou0AFrV',
+    options: [
+      '8dGEr+guA9JWdvST.Gm/D8QUfwyOPgRvWwQo8WZkZuNlgxMEmjXyuw4qbyAmK2JcND9/PWmICpKNNgTXJaCTx9e+AahTzrirbw38UPt+KlZIiEuK+T7Fts4Dte9EMakr2CFYJD0qKGgCrJoe394H5ZbV/wIWB1vpk15EnCIDQ+VnIUTvRm7n8GmEK2j0=',
+      'Q5AVuu4sImk/ULHj.8v7rIK8ryFn9tsR1U08Pq5y0rJ/KnUC4Y7z1/C9GX6bH1IMnmeLcMdBnN5CI36xIHMhrxlzihEcp6JjPyTK7+EBMfSKPWezobislxIVzD9VoWd5rtaLhkPl23nTsk6DGve3saB5cxn/p',
+      'HuuOlpoJaQewNBYu.ZM5uelC740XnJWh1rNwEtGg1iIUa3Nn777B57kOWj7tLFDmg9/ndNDM6u7QCitvnc5J44i/TshNvDN6/4A40RScusig1JyoauQ+Gm+jfwpJfNDvB1Bcc4/iMqdhbvjdOS0tuZHYW6rlZ2R6fty/Ptirz',
+      'kWAPIxqqioknFaiZ.vI20LEqka7vzRVzqYP88MqlMGvgQSoxlGYteUt2FLha9Z5Y2ycHBh74lTXwt6c1+ZBhgTzHjphcht7LK+/YOem195ZQ19vBA6hvmKWJ7JvA908tPMbx/vnk='
+    ],
+    correct: 0,
+    points: 1
+  },
+  {
+    id: 'Q5',
+    text: 'webBks+RTcul8E+B./w5WDncafaWrpL6/n/lFep1rhujvZGt9xuA+Sj4A9oDVlIZHw/dkGnTPW5JsxmbWQnSyVFGEgjTYQF/SwT615jPPk5v699sCM6aERL6Zwoa92Q3INH4N19UgKh8vKsBAR5hkZNLY3zJPx9x1xSJL2ZuySTL/6RND1F/l0dYa/w==',
+    options: [
+      'EabLJmorC5hQo4Ew.o6uEvewNr7iRaN+htDQifo30psp+JRApy24gFlVkKrbsFEz5VHgtUW//lL8qTxwf+jkc0K0CEZr8A808ZKhOEbRIyUkVcfXiMpi6jim69UEAKonfnbRfG2LG/hd7Y3GmJIx2562rUImwlSY/unz3Ik0s9G5Dz3grIrjobN4eF7GH//zXgRP4gAqOyF52LQx7sg==',
+      'exnO14a8e7vxkBtE.XRCc9Clr1gP1Gefv57pcrgzPkUKkI+mSclulkfa4yKPWnds/Fj0bMyXaUr7k+i9fEVNCXgxi1ep9pXR+5KBAq/GBgesEBxEujp5eQaUbl1DrU1yd',
+      'r59u8Gm1/Wx/HnvZ.lB0ts2c6oFCWfcOGmhS7E9MzPE+1B0CZV3ZkHr1ZXvcobJXr4lmxl1fVu3ST0nA2C4tByggM9+v7y1XIv/j3UjE7+L1Rhp/DWMkPRwDb5KOO2Xxh0EyMqpuaJR94CrTq84CgjhTW4p90JkiRbpUdhWaok9hcZazoaQ==',
+      '9NqO8dEc5BMbGumx.XX628ybJa0aQWksmN9zoEb+WzlAWwjw8FjG97KqGI8Lcq46HG0jEuBMGf7GNeAL06V+QOIr7ZY6s9C3WCcSmAHJu0mkvTgXbaOQY/XrRpA2gnVPRBJtPV3IGQx8='
+    ],
+    correct: 0,
+    points: 1
+  },
+  {
+    id: 'Q6',
+    text: 'ou/3i3Wvj2UvHIl6.7hpRq89AURC6fYM/yewAcPXF5nXUVT/WJsc0/ETzA7pzmU8ljxNl25R+Ay4zoXWuO4dEjxJ9b0SbGu2Itz5CNqneakBsSG3fzSFOLagwDQXmjmAXi7tqvi1kD4LPxpMRXqOEcLNHw476nBySNfJ4PbO7WIk2bTKBsB4LYAg/4SywLy1pyh6m9r4I/glADdkuTLsgt9zSnKq7kgwhJRfXC8HEGu3CkFPk6Th4dLCYg1GBzuUK4uoLHdl3Qw==',
+    options: [
+      'bfBaleO+0tT1No2E.HPxGu5orFDTmFZaI//dE1/gwuLitxgcQzb5tMvXLR7M/ZYxUhfe1vJ87VfzseE8nHotWDZwutlHcfLqhoyTNTIDRN78rDaNwZIifHYtr6sVxxrQeP9DTRGYMUf/EDfbpWAVwr5j6ovD0',
+      'rye2cU7gNzFx6yro.0yLZuFCqk0EllznYPRi9C9DPI0CKFdHIjs+ddiW5WAb5Yz0cgEAC2A35G7GQ4B5o/aw1byWE51LD6QlYZ6VXoRHozG3JFvs+8Pj3CW6mRf8ybtW5cBRFgDEA',
+      'LXqgCLnewZOfCagx.66vbqEnt62i2wV38lMybHegQR+NnfxfXtH0UtQu60BUt8JkbHy/IYnwr0Z1L0NJVOdbfN9JXcEu2UuTwMKxz9clhtXqhImYEts8pJX3hXKiP5CjxKlGZo6Yx/0UCoe+F3Nzw4A==',
+      'WIBF7MsAEk6gv96C.j3wEXqpAzWxPukq7mgewkRdiBcpgIlslq5jRIHawEqAhoOZaW0Kbpsh4a8wJQVBVUUDI7TSUR+b3+j5EiV6Rq54fQD8oGGgvA9lit/qxBXnwcSaZxIbkhsKrGUOQfuyQQabWdhsLUnMvOueyVtc='
+    ],
+    correct: 0,
+    points: 1
+  },
+  {
+    id: 'Q7',
+    text: 'Wj8lls7N8K2smf6D.9Ns+I0EUuzTWaC3m+c/WvUDd2dwwTDqgZ5YNfyMxuYRubIIv0hN+LSGkwRKgk4nfIvqMQFVnAM1ojrEDVklMoz+IHoBQH25c1HEsU0Ihi8uIc/0j67rmACo5Mo1nL5IB03kblHTJ90Rpur4m09GulJzrlVXWyhOXqL3py9OuDGx0o4LqD0cIo4EUb7b3XCf9c4nUOeWWzBS10ySbYptsC408G2hq74w7s8IkT18l2qJz2UorNnXC7ae5rmPAew0UXWkNbfLKMMCU8A==',
+    options: [
+      'FTLjRDkScL4NN44H.qlSTZc/IrZQM0VC6gQm9e9F1thqRsmHRYCtkb/5QbCs5q+19sX0gczKLDHVJ4diPR2xdiegV39h/E+3e18/GWGUtLU82BOWuodOmBkIKKfUtpniSQ8yK1iXXUPZKvwgh20ksJQRQUURQ3V5VSQaPfrfTkiUwcA==',
+      '2aGdYur7u0SkYpva.MvrPgSUoHcBDXdQFHTdWVoQmSElPZLoV4GeknWoKJ7RaEmYMsg9qIOyyXSN9Hq2Ipl6/UnkUikXo0dBJs/M8q+r8abpd6MrSS0pWXSMYTUZIyYmBBDN7f9huXZe6SkZq',
+      'JZ7qWINoIbdNjOSS.07oB7Yla0I/OGvvwSxCbxiSuw3yQ+2WiISom7KpxhwbDZDk12yLOmvichQGjcdtiq/xEUsDpCJIQ7ZIRH9nfhXiTvxSdSMmZN7K7DOpg8TI/uhm+Gds=',
+      'mBNQgxP6py3n1kIN.wlMRtOghPBG+P750VU5GOznnW4lDsQuASNeM9/bSFhPk4wlErsr7CC8k2yy37wpqg6kFHRtHDcxRqCevSHEpLVLIhmnVQwWWDC7XqmJKdexjhsQdBuvw9Q=='
+    ],
+    correct: 0,
+    points: 1
+  },
+  {
+    id: 'Q8',
+    text: 'Rf907kwg5khRPxVS.T0ikjnrg24wYhVz9dGa2DvH0sEexWZcdCuZhWxp+HG9vMrp5ksItnhWe3Lfrf3zXvUEY9HV3wBcSQDKYxLQbDEonti9WsUU+B++VxvbU4ZjGxLkABPDktWkvAAiVzIm91H6wOx7LtYRGjQJPt8qfOUXzNev6c8PRQmKWdYPP6i3sz+fm02OKeseNASoKtTMp25GVINg2xYPLVv/nHezNQvWk0hp5EeOnzSCI8fWW6ZZ/mH3OcVp+ZccFABTl9gWzU9oE7/08yLHjiU7mOvKHqQ==',
+    options: [
+      'xkdb/vJf4Bf9EDDB.1V8cpHtaq5g9RhdZz9MceMjFDTKIAVNzzSdBxerC1WI9hKtU5DTjnDi2+8fxHcf0LlTglXQeMzUjW87GRQ/JCxyOnppKPBysSZZE4v/epzD0AgxufAsIJ61j9cCMWKApmEAl6A==',
+      'ubI0uXE9/+TVf2eX.CWhv8PAxe707AcosTHNXr1rW0cEhK27yOpF4oj+1rxKGk/LUggTmX2zpZcrzPZ7heGynSc4ed584w9CX2FJ0FsyrHWKUWlV3ttcDSwo3bBmZPyVLeSzZ',
+      'O0KQPwIOAFUup2Ma.MHP/Txxj/HwuWgWkVomEBMYEdtKvaeHCiWYuAy1CwdKVFJjSEEsnEI7Mak/jgzkA/qIqmOg0AQy37Br7GPuPdazR35/lbo6nksaui2ttlLuqEQv5vZc48g==',
+      'j6Odv2iQymhxM7Vv.R57pbkUsh3XTHVlOQcICTCXNMO0BJdWiTPcak1kp7coPG2q/fVJ2i4BsyjVS7+loLFCnBEK5u3xJYdGLZlhdY/Kll2EmCEUuqcMKvz9hH+uGY7cufBxTWmwHDnMvX4VB/nz0f/qjHpJI+59oB2PnBw=='
+    ],
+    correct: 0,
+    points: 1
+  },
+  {
+    id: 'Q9',
+    text: 'NiP3SEfa1iP8IEmT.uX/YdEh0FNv1eBeWVpX3L3EiRG0nodTBsrjP2Q9su70l8PAXqg5KjqQEGnp/loDuwuQuOyUaZlVJQRObz1qCrZmcdDBpyLEGhKsYbC+HwYYQ0eIZ9Yeq+BpQCqjDBNUQ0c6F7XhCO4etmT5n5KXAUYYL40FIgSUJfsiKfTJ8QfnGDk2oQmkUa62r+sUj68M/NF6MiD1v9F/hBv8Ck3xTKx6JIGoLl/XAkvkbHj92DKY=',
+    options: [
+      '9OrNMkSUX/HaTp2n.ilXDULEY9s/LMFx/Z5og4JQFxxFA6hy+LbBaKQfjPxzjFu5Vtji2+8llsPV2lU2U3tLHY6sWkgUjKoA4Tcm+MIC4W6xl2k90g5P7pGaeUE9v+ExNPoiHAMGOxmpfRxmCLGrbnoGtQmfhZtle+wx3kNdoaHNdcNDA',
+      'WpUaugovjld6Sl4F.ZQnpSaXD9Nc5sOd+37ryVNBrFvNqkb2RrxcqZmr5/6coC8hO6Gwd2eidVICVRhQtM6AlPkX24+Z+l3NAFPxgUsn/xKlaiG02no8IwwX16saIcgipvmK2PEsHYNvCaJfjSA==',
+      'i5HrCpf53lztCxeH./RIQafL2limsfUEiznO1hfPm+jWVCt/2tKhFtkla1bXbl1fPBRPXvX7eSOv2wUvaRKh32fHTwfuxtiaFAiICIui19tobZ6nWJWZRA3pGYX3uDlLUaNroj1lgFw0eaqhg/eDm',
+      'roD81ntaCKFpZNhG.9ztykbgsdPh/79hYUiZN3gSzib0oRbkXmXIY8QEl40NMiI1YYLRa4kV0nK+d5C2NHW27dZx/jSZnJVXcl7m7sPdTek61X9LWGomsrY1xYLXnrasoP0ufSRRAleRtoaVUJ//WSWDoYRDE7Q=='
+    ],
+    correct: 0,
+    points: 1
+  },
+  {
+    id: 'Q10',
+    text: 'SiPOmhXQp3MPww5q.oMVXKPU71LWuu/Sx8nzzUEVAaUSrkGTYC0rQ0nOPaTolpFtUk2MbJx9iX1tAiA1jYkxJpE6cFvppmL1dY9NI8BctlpF4AQ+ODbse2O1RjP8Cuuk=',
+    options: [
+      'aw6GRMO962COcSMk.xtUb3ZNyp+Mb23elcHkkaHcyPP+mNT44HXSVEsthTlmsuZxLLitkg89ZWxESyiwtt+3x6LPwtJqbcDOTljyIbYTf/BA/FcHba4k/aFYfS7rZ49o=',
+      'vJMEoQgI2wqImVVR.525CQjX/ds5G6z8PtErNuXICJ22qGm5l3uzTLG3jXcIHDDN2xS9JUK2o8/GRdSYrezjbJDzlOrJIk3OcFkpZqD3V76t9JT5BRinur7k+LE2CYj1jT1I2twIBKg==',
+      'h2yYyLB/RooUwsgY.4y7GjqnwNUCCXcE3diT+yd60snY2cVYnrsHXo51U6LjMwDKwOmASVIbSIixkiOP/elCmmHNniWVT7lbHh+jMvhL6JgMgvGWB4KHFHgnK',
+      'QaA2fopzStMd3KXx.7eMQT9wZecprO2cuaDj7X9WkDz6ar/lfwIwEOcHNe+I6+0mtQIMEVju8ycxlVYiMpvoGkX4whkgXQHMYGb0UyBnxLjCkgGofFJzuMUrdrlvEXbYdm2bYxx+K3cJ1ZwfkpXzdS4MDoSJ90g=='
+    ],
+    correct: 0,
+    points: 1
+  }
+];
+
+// ============================================================
+// EXERCICES — contextes et données (chiffrés)
+// ============================================================
+const CONTEXT_EX1_ENC = 's4dI2aFCPYvskq67.yg9LAN0qfr8I7aw+wsKGy+nVNiR3sqyuYI/6IbR0Qw4Kx/7WhDc7a5QOYtMsdjhHWFoD9RXJeMCv2k/hh/kqYiopKjK8ZLVSL7hkGcSy4wPytclIDQgQhSQp+MeTb6145cgAsO1TwQ++DZWiRgi2Hrs5Fx49NCD62k1X+43VXJFSIoguKsEOOCm98GzZwXVjWddWLVDkD3YnoSkuNbRwrMrkCulbMlEGgEe+6b0+XpFYl+2EpT4/90/duX5S2dtZVEpQIxdnZwaEqD2ZCf1GRoIl6zm+2Mt6YX0NvZi4aU9qkasO7QbQdija53/e5RfVcID9pyXhUe0mHHqqmicyVbh4O473415aUM95+MxGfpv9CnZA+8qpOYh5YOecux14IkHffQz6BHJA3o7Rl5FJvCzz2H8fomqw3XCHBwgTqS2oCo+pxg6IhtAmVFcXVmb+J3cgE/Y7K8E8y0f3J+fBCi4MG0xGnRDE8JIGl3TYid3KcEManu5YBHPLKv7q9IdLsjE7NORB0UpnAx/cOMCITgcp4y28e08Fil/gvrl95SHbvqon0JiF7ammC9d4ia49Q1X8ErHx91Ug3d4ghHL+ps5sg4KLWXZCaFQHvy4X36RvA/cXaTxjepcueZrhIgQQZf9rES76muyXTIwU72S1EMsFQWeLu6hFJYgkce1i+PP3TGDjJIGq6BH5cFHt/I9Ot4RZ6TTGeYT21T5zLo1HxTMDFfv/a4imr5VhqycH13+/WA5SNdStfikfiJcLinP1rdf/zD7kchvGC0DbA6j5SrhH1STyKplo6xW0z38J73IuD+pA8T6N69uY2n6IYJ1Ujs7LuDSPonPbAfC3KrcffezxILMTOkZQzPSgKVnAiGHzlVg1obBAiab2AWZYp++RTtVJE0yfo16OrCMQMSP4BzQCJFNHCDA68oKJzJSRwQWcTerDbj8a4pu3TC0W7mQiKfgWnROMBp/eBjQGFguYqnLePPQPtDQNOfl2FleYowzxsaXPIfuI2j94EV05Iox+rOsCWRL2ORk11/wBbgqTnaQkmBejXdyp45K1/M2rrY7o867sX7zA/4brlcevdMZJhKJ8QZljq2CRqjSgm3zjeyp9mLPjix/8TrfEabPVoyh6MdrLZYvCG35D7/zJOSD/3YcJ2K/L7BKapvT+Ov3XuEm6BuboOz7egYssrtf3ZPHUqeSnKtZZMX2wxynvaPUFIz/0fb3FYB0FoWdXVmjbeUnmyEGzkvqleJqurw0NM50PltcsSt23mhp6N8rfv29M/fdJ86pM+8CK5v8nvfSYMF5JGx8kPtU9OGeImBoe6TtD0R8pneByKZoBLoURjwCRUZ96funzm7M=';
+const CONTEXT_EX2_ENC = 'oc4qgrQv+LiYvYXu.MMAABz7/x7LYerIxvIX78I9JutAKTODWggD+HAuMcNErtolgWE7QRCMnvjniucQ+2mUeWaH45ka17B+RgX0d8g61bvcZC+NxfNi0ZET2uX7i+lIkYf9vnK4MQtekGjXmlsJ0iwMX03qt8kaI3hP8aRjya5OQgCSXEYI+k89EG4yjhX7O/FHkqUqT0DbPPtywVajjLuoUCVVg5vG9FuzKAY1NAEWmnSDBjs0+otPucYzozqnu4lSLYbTzoG9vE47YWfu++tw+Ej/ify89Ei8c9LINGTUddka1q7Y8MumN8plRM7RFqflLYppPhiZPN1WQoJdePpIe1DQjMIOrLYv4CU6OpIv9v0lXQqorNThwjZrZETZedOdCdARDEKklMCVNCe4RhmQD4pFymfTX+TGS9sMSsiu8MqBw+a7SdJdXaq+2cjpgT4y0C3XmDuNYbY+AQQxYIsyTzSRAdIbOsYYnoMnBCiwaU4K4cpK4hw2BnEs8JZN9q1l9iYRoczF/wtLQoNmIGH6z7bDvcXHI9BO81fsjACXtvAUHhE0ory6UuaBb3HHZv4lkRyBJgHdvr2IpAuKGGtFCbYIPsUSnT8wF2PCB4+YIFPt8SP3xOcVB8hnLQbHhLLxNotstjmkMiBnvvBKCSnvery5vMo8nabOhJ20b1yTVtA2QwTwlNK2BhpUgH5adwez3YOricGcUq7On465IwJG7Y2CLwwERJxAum4CkyM+nhGKTNJfQC2lTi+hcanVZPtI72xzUqOmIj2kFXpw9WDkfQ5KTFNPeHPOvRHKwuhP/AA6F57eYHHgp8v1uXa/E2RuXUD4KMpZ43o28Hczaea4BMFg66/0zCdnY85Fbp8ccoO57q4NLiGiniosZfPVvj2IDotKsbngyB6kibc78IUJICLcLlFS/DsH/YVefV+PMcSVOl2nknz5wqnjzMtGnMoCf6eo7wsBx6ThzjM5XZ1wMK5rengROb0/eJELNyNm7O8o5Ow2PXMEnmQaQSf646JHKy5Wc6vD7IuqWDT28RtJsz5c656+QIMZwPIY5+7ngZCrbihNIp2EKf1HmBCg6RWHP6E+JL0HTY1lIWuBYNTNXO+t7Zs3b+3fbrK/nPs7Svb/UBQdJaHPCur2BRHwhJF9D4gjOOfk=';
+const CONTEXT_EX3_ENC = 'ltHJxVvsU2og9ePC.C+YaTkgtRsYCfMaBYDqTarjpeBZDcmAjDV3449cfWGtKWC3wwJmdQkkghl6/09y00napiEDDfKXtt8WCKOG68gjCQSCyx6bZ6qCDVayiLdXzJJLkDc74kneBtNH5mV+I6SguDdN5auw6jJLXtz78Hhj8m7dOaiXYsYxeCXIwRAyEKWfwjqdzX5a6wRvQn2oQ+9tVSY110cRdmWJchzGzJyaV8p4iS1qUWSKMeS6yca37wPuIIvpx4Vd2AQYIaJuvBE2855xFYy/EJlpuWqgoFPsPU/UaGLcgmVq/OXRdP5keL7HI1P+az+KxJ6OImjFca7CvxDbeT/NMiPxmHWDOX/zRJN1rKHyqfIHmsBtFnsc0Px18nTbNHAMfFyab30+zzfHPvUCsl+uHUaV+iCuzwQ3Me3XC1nDWfY4c+w8K5tV9AfNUUK2HBY1k9algmuBZfiuARZelUvzZ2PLDICvHT80kTrSdArEdio4ZaH51t2IT0q0vkIXf5X84zP8kW9haofKRAvrogk0PKvG7F6aP7o9Yrkv3ZUFKzo7qY6inkzLZsprl3SwgGUbwMnqzQeGUNtbmMgL+kqG/SfDSrTeglR/xNSIBBwAOtSX1/r3QvrjYFJWqnnLBGAhQ6WbfAguiPQ==';
+let CONTEXT_EX1 = '';
+let CONTEXT_EX2 = '';
+let CONTEXT_EX3 = '';
+
+const EXERCISES = [
+  {
+    id: 'EX1.1',
+    partie: '6Bg7bmGCRPiMkz1h.UpJn2RMV6vY8ATiZ8VWszdJKe7K8fnKVQHcXK1dq9pOk/t9FKJgYbDq6hnZkZQxh2GjSC6eW',
+    contextRef: 'EX1',
+    type: 'grid',
+    wide: true,
+    text: '4MBQQhg4H/nYfjek.zOMcIJ4AgHbPXdIltd/RvMXMbmJ8R3nugnPmJeK8tUuwCOzZpM8c0gCoM6MmEThza+Yns9sWgMILd++RtgU4/Byz7GVbLl34Wbxhj0lf4+zeF5KwrS6CiLq4aZ3R5JqjQLDSeNqt',
+    fields: [
+      { label: 'XVlYmiR+jKxZG2jA.VebIjlPynWZe5mJfbt+1PVhKGZh4kcTS+rWJFL5aoyBoyXtljIqeiQPgYRDb0AUjbu1wabOkRC+zarU=', options: [
+        'RgwwJ29UGOsDfScl.l9ezHRyd7Fzig/9V/Tum9dFGYH+KQQPForfyspxGE7oyp8E=',
+        'eg9wBVvHZsyVwoLd.uutTwT5JJhpRDiQeSBz0DocD0w/d9tZ90fGxOlcSjpa+5nKAs9VV18/ToX/EnFA=',
+        '2MRFAgwUJ5yu1BmK.r0lYc3v+RvIHIVvjE5zzOg2JP2g2WsfPAUGCcNZUoLWjCWT2ifeEwmboiw=='
+      ], answer: 'deerDMAg7XFZM//0.w5UmlRwY1sTdwWoROWcIFS3e/yvJWM4zRV4cWpZDQTGVX+o=' },
+      { label: 'Jych8uw/aafIOqE8.xdI+mSC/06G182HW+nCkdwVZ/uYNHWSyFOYFdXu7Vrthzz8+ZjQucvbhpi/yZXDxbkCPPsowlzSD2bQnuQ==', options: [
+        't7jKgr1/Zqk6j80F.cl3MXlsjbrlRNgdgxSZlc+tJmY0l2c3vrhqRrRFVHHlHyQE=',
+        'MJqs/GQq+Ym7WbXA.7kFRAQnCxn8e28ObkN6NMhbwTuN9obINAWvdp6v3uGSn+uwdSIjDYDiaL8Uy0RY=',
+        '0wJdrjokoX066GEY.KB5ZXq2KWpmn5mPpWH0wFk+k4Z9QwcOjYNalbLy9mpijz/YloS//8XcbMA=='
+      ], answer: 'bX9wl6w1gEKWU8Pf.hX9XRo/Wv+Kcsn1W8SG9yAYJ9noW2L7mzBup3TV4JXTa07Y=' },
+      { label: 'ddLVLbe1i/mrTk5z.Q5bggV0poeZnoySJnCCnx1ZjIKYutaWWGSAuIN45URIsxK+gaDaxtdnTQNE1e3GqW5OdA8C2Be4=', options: [
+        'W6AIunIkcoCHSHne.yhiT06pfgjyndTEaV6AnBLHZkL5BDGfC+nUOC0FS+l8IjJc=',
+        'GDZfnplIxtoIDoN1.YTlfHkfjcNjBYN6sshkPpFWb2kcDWaZppagkrOx4t68+aRt3n7SVPPghVyabSjo=',
+        'URpd2mmQv61oiHn1.o8j5lqvSSyPxGO5WVIS1gstjSu3U8jlixqcse51FR82yTTOaGezLL1KxQg=='
+      ], answer: 'w2CoPyumbHkS0jJE.kSOCKgHjpryQf6HYjW30PSizDnc0mMm/noqzqjOckmtNW7tEXMUnivFLr9gc0Zg=' },
+      { label: 'cj9tLPPyL9ybGkZy.KNb8bId7RKDxez0C6PvWYjxU/fbALGJD0ofZekGnHM7093sT2Qng', options: [
+        'MJ+WEvh6yzZSyYLw.X8dbZHfpuzz3a2SFT/BkOBuTlIKqf3eyCBcImTf29/DEgxs=',
+        'cpnBTXDJlKkhBV6O.QI8IyFVJfAnKQycLEXbcV8+3Ygoe9j4zTULIG0zGIeTbFUulZZu/jqZv+Gu+O2Q=',
+        'wrKusje8C0CG1dgZ.KlxzTNZbWh0xsWX9HK0ZDc30SiWVwJmwHnQRD32gwae3IBALmLETom8T9g=='
+      ], answer: 'Qg61fZdxdJvkcA4l.p5PoFt+cw+atBWc8Xypwk3Awk3AqGMBxot5zjmF9qnqWp2G2LbbgcvlI60DJCrM=' },
+      { label: 'EkZhDGb76WKz2+HH.m6TQrbyV2SxPFxZBO1HwA4T9pRHanNt3SOCjea5aqFkbd3vKW82+zHmpVVL2jzmkloYWYg==', options: [
+        '8liNL/A62BDbbgk7.b+jT66JUTEfiu21EWaDYCMgSX+l7OBftENucxHCdrXrWyNc=',
+        'RQCPErvJTsvQ4wdy.6yLp28sjcWU9/aX9inHlpTuTe4XyRzjb+Iij004Y0nImBkw/n4QLlBw7GVPvfi4=',
+        'I3ORBzWKGMfn90Xw.9YyyNZGutdISELKb68MA8x8VqPLionKqEZP3t3ANOw2gFzU0SziOWyciuw=='
+      ], answer: 'RbO0Nz4yrhZVc9Ig.FJX1dCMvI+bOh0z4vf13u/JEbtjrMEfV/KdeRNH08aWfpQ7sKo02dLSb9A==' },
+      { label: 'Ee2JvtXPVVz2fPR2.cJuZoTDqGQHuqQxyElB2bTKLtpxuGJ2ByBVmy8k5cdKvGjqSJ54PdulLS2ATfevreu4MK2RyYTsqxQx6', options: [
+        '+KybiUpG8xY7HA6i.ZeLJtDS+7eL86vBrJYZ1sVHyuq5N94HsooaMkbTNtu+V2fw=',
+        '2ixTbUrLqq/MVRvh.Fadb98G9wfKMmH0VWuhK61ge03N4cIbG0X0aMReceIkVV/Y+2bviyqz7kOuG0zg=',
+        'NG7D9quHpILinAKF.j4SLRxZx9D2j+NP1cb10+rYN67oyyBMuS7Z//Js5WaKdayVSMTDFPPLATg=='
+      ], answer: 'aOmlSJiGxCYkJmBI.hHZecpdqh+Ftfzexk6hX7/moGDwU47oaV6wPXTfvWQR+ekgTxR6vFs0GpA==' }
+    ],
+    points: 2
+  },
+  {
+    id: 'EX1.2',
+    partie: 'MrqbUKq7hpp8nijr.aDZ3IIZLiiT6MIQsAosAI6O4Lpezh4GzmsTQe74iBTubgphvfwswirEZmtVNtYsJ1AA4T+DtjHTi8uh3AEBm8/g=',
+    contextRef: 'EX1',
+    type: 'impact',
+    text: 'h46vMBhc5MiqNumx.IlaUcvOqc939DT5lVCZvUQqrg3O0mHKAhxQ6mUeW5zpVun8vFI0Meh5Dv/NAfcq+pnAN89HwKYO3+iWKcbsT9yI6wtHaXUoYXNnDMoi4tr351pdE74t7qML6QUkpZ+kFHhejPzOdJQCJB8aWUHEpA+y/06GpkiBJdR7reghymHyw7IFc4WKJ',
+    years: [
+      'TkXUlz2ayrcJADvJ.W+GbxZ7KQHsbisWgYxKZFL2YQryF33Kamgk=',
+      'lC3SrYiQn6pLHZlI.lgrgHexsnzzrxIjr/B0q1Wktjh2gDxFE',
+      'gARjdAl9HT4++5gO.nz9Sn8Y5W8kS6/ynC1HAoDEyV2Vh38+Gr1Pe7Im2wqWrV+qEJQ=='
+    ],
+    answers: [
+      'Jh5PBoR5IA4Lq0Q8.9UAuJIny8l+SDRdg6sowMcfkFbI=',
+      'hngFJ2gMD0uKqEBu./mh4LhXLOTd51efO+ysNqEY7Wcs=',
+      '8xu7gu81j8JQpieZ.cf4l0J46y9mL6venuA5UMIN1l+SW'
+    ],
+    tolerance: 0.01,
+    points: 1
+  },
+  {
+    id: 'EX1.3',
+    partie: 'RSF2za+vrbf7OY3g.PK9wfI7OiMVs6OS689n3Q5sLcSkkyPOGcojqxlyz4s3B3G1VDVHiE43ugCmem7J/8/h/ARl5sKrZFIk9WbCh/CvOjmk=',
+    contextRef: 'EX1',
+    recap: ['EX1.2'],
+    type: 'entry',
+    text: 'nUeTuCcFIn2YEvHH.StkbVxCCv9uHSN2tNME2A9zQM3Vh62NJDYhAJOD1R/ha+q51fbTELbY6pPdVyPOWKuY1qHXstfr+x7EvBkLuQlVEKKLGfRtyTSt8Y/E1nHO6RoCXbbf1R214g7+woZ2fHl0JtyhgpYyAHSVb/hrHOfj4nmVzZHI+wW3Qz2wKAnSZpHQ=',
+    journal: 'ltVrmoRT/ih78U5h.GHuGfDP6u9HOE47pDFYsZsbl',
+    expectedLines: [
+      { account: 'LO/T8giG1IIMoBbT.QKhBGtuLi1xgmmeeDAcTLPeCaJs=', debit: 'moCweZLXTvFW6dza.sxcNoCsHm3eSfKsYrQWck39A8z8=', credit: '6PBdjKIQFMxLn3W2.4WMrxg2ONlTRnO6788Nfftw=' },
+      { account: 'XLQAkR206l6/oDnl.7UqRpq8cQbDt0UhTJeK58n+EQ1o=', debit: 'knWQs0qhc584w7dp.0+onz4YsrPhYdyIbXvMOC2QFkrs=', credit: 'lJxaMJ2chchebYk4.iDlUcL4LUMmqyFWuM48nQ/k=' },
+      { account: 'xOVvLRkm5v6EkppP.ERAGH876nv09LdTqAOTxqVQMm2Y=', debit: 'beaZkMV3I9cgniz5.QTnlsHr8n5QQtKaAoea//2w=', credit: 'Ym0fxhF1ck+0ZkoH.0BS49SM0QXZ3fPvZPnc6DvZ360YG' }
+    ],
+    points: 4
+  },
+  {
+    id: 'EX1.4',
+    partie: 'APBUvqiU1zB0VMxt.qQTCBF892n82WW4UiUpN0/uezhJ1SJK3TfaA3Olnqp2+kQA+RMVxkmiShSaawj4HSTsKGVKUgMfunNQb1ixqzvLYbyHP',
+    contextRef: 'EX1',
+    type: 'entry',
+    text: 'oqsPmwXdiN4Ivlmr.lskV7Wiy42H/jmF99WkqeIl6Tbykg6dUmnFGAyM3OsSsA5ZYytjk7HfW8AmPTwiDFiZgtS34KuezNJKiXBuA+wWZ+MIA2Ol4E1GUnVOH0FpRagVmN+UaeIMqYFU3KSJxPoIUFDpo7mjjREA=',
+    journal: 'vrDVV8WQCrsIUoYO.4SdCm1ftMvFvuJIJUj97uATK',
+    expectedLines: [
+      { account: 'ciITtzMJLYFqbTIt.m1fOH5eV2rqRS3j8c2T2Inadq/k=', debit: '3bSrffItvEv8MJpP.EMucYDVq6GVQsDqeGswesKSJ3uKF', credit: 'CZpn5g+GPtqGL2uv.5ppZDBJTyhVHx1hX6uMOcE8=' },
+      { account: 'YYsWoMfhEKp+3IZQ.yu4Xk9GRfs8U2QXQOwS5EDAybVY=', debit: 'vDP1sCbzz1YffxTW.3jfyg5gUtOzP3TwrfP0F2jA=', credit: 'dgFewPHYr5l8bIH9.vIAcuWJ7HB74eitlqiCoIvXFZeYo' },
+      { account: '4198eaZ1TrAF1wos.gmy9/CpLn4ybDbX3W1eAZtV2CFs=', debit: 'vORo83RKIGc+k2WE.v/zTnRk9LPmj+Ud9wLi2WhQ=', credit: 'gyJN+9A9pJy4l1Oz.nrMeBOy379meWswZxPQvnrrQOBY=' }
+    ],
+    points: 3
+  },
+  {
+    id: 'EX1.5',
+    partie: 'vHgrt3VJqX69sABH.p/XdLQSQVzqdToNdekA9Gs9JBT4lwOXT6EpIlOqoy27VosHSusOFQ4O+UtWmkZpzGv333hcOkt5whRgwpIPqTQ==',
+    contextRef: 'EX1',
+    recap: ['EX1.3', 'EX1.4'],
+    type: 'impact',
+    text: 'FP3jtC3h7CI9VQS9.rNgyTR1Yd9i8E639cnKm1U03gPG5y5Enz33WtO4siN9uaU/xKOJsr/kssfG9QgXHKKucH0ykd6ldizabPE8wb6NjnLq2/J2o+YfrwhCq/b5+QRpADRYFxJAKVSvaGSB1HcWO84gjvbPke/EOMI/O5Gi6kg6uql5cQwnTf+eTO/3Rvv78JqPQLU/VoX0lrjVBqo40l5su7Xi4T3NWLq0qyB268visfOEbcrZbz16VwFUypiJRSnflBsX8p2BbI1/ydWxTwbGcWsBMku79VBw9JoCWKaXFi+uOLdKtBeRh1dcpVc/kUjafMW3Ir8BDOVaUAPgvdQ==',
+    years: [
+      'DDcqoj0VtaxwDb2Q.bWN3BWBsAJKcsLsNred1Ee/vYRIKaUuLAA==',
+      'moWTurRKJFivaBGE.91A8PbxZtIBHynIu13B2clXiKx78A62xfQ==',
+      'x56aRnH4Q1GELpJL.tQ8lUHu8F8mKx5RD/+6/scTY698DPwh6aQ==',
+      'oQpuj+qh70dZz2W5.oraULRN0JGdY1NgOdmeD0PnKOcouL9GE6g==',
+      'ikNoTEeHejPhl4N7.9vaF8xlWU6N5RyYLFslcZNOpzVj5PzUrxg==',
+      '6DbNH87aMZ28sVT1.nP6TlsUP1K6GaO0yaGycqmHDbE/FC1Cf1A=='
+    ],
+    answers: [
+      'G2oYtulapy3bDEdb.456tR2s0JNMzaGLXG2m8BE0EkmY=',
+      'M9Glhj0QSay6ZXwa.bTYyNIlSmJEXPDSJ+Fn5m5fVQEVB',
+      'hkJhY4k7nT6XQe4m.3CcVEzXjaTXCkp7Y0mnRYCB2p18=',
+      'tm8h8FuTQNFpiaw4.6Bi82e7GYOFGOPIDuBhlQ4Aqpon1',
+      'mxTt97W2nb6+0txY.UNGsMjzUckzN5JSD4m/QG91TFbo=',
+      'yZWX50H+CtX04Zu9.2ANhAkX3STGYD9YA174RInCEM5I='
+    ],
+    tolerance: 0.5,
+    points: 3
+  },
+  {
+    id: 'EX1.6',
+    partie: 'n2qOC79CXQ4RxG+O.KI5SSqWJFmy5xhxZnBusmYXRulHmW8wXFFQ2cN8xJYxosah9uoSmMPpMi0OiUcG/qqhFnY9AHQ==',
+    contextRef: 'EX1',
+    recap: ['EX1.5'],
+    type: 'grid',
+    text: 'whUkug6o3eQ5UeJm.WINx5COzGd3DDqDjqlv7GTDtBrzcH0U18JIEe44YRVvQIzCR2ID07no0LY6Pfrv55GMd7LOXpV8poejd7qspzsYmFznjun5Iw4iKScPqbGCOT7FDabR0LaekOqF9igFJg7mBbTBdTKQzuMrZw0E=',
+    fields: [
+      { label: 'ifQcZsiLglYnDYhH.WWd08XmvT/G2lkv7IDYoX3hdlMXr5RkfLMj3hgR93XG9ng==', options: [
+        'f/WHYo8dtizTHG4a.H+aVwCyvC3jcf3Meo7V4TtwRJCUKL5TeOJpv+JEHc5d1ZlUV+NgahPbwLgU=',
+        '3+Uo8OBG+gr6CmFT.uf7/Q5/W90EebZPd1utauFcK9ISVQJK+k0peg6Ivtwdrm+rsU4eS0puTMfXJb+EdWtxDdlIUq9ZwpA=='
+      ], answer: 'lFvUDqr+6TIniAEd.c2VguNSwJAS7wdAv2YX2bIYefIfGgPvEZsW5u2su0BjCHhyA+JBwQd/nBe6yHNUEB+pRGao/xT5mcQ==' },
+      { label: 'YiwSBaKy6BTotJWW.Q2g+A2vAnHAE4FXqDOpEUFsiJU73s0VOOHOic/Vvo+W5oL8sCes=', answer: 'sIAAGL5ik45Vg/6y.yLM8abTBteBKu0dk9V8V9xdvTbg=', tolerance: 0.01 }
+    ],
+    points: 2
+  },
+  {
+    id: 'EX2.1',
+    partie: 'FV86WMqKuJGthP9+.ECLQzkGpkPo1eYSbtKg8UHdnQBhifBNiV8WN6GbYyhxPzBn/jhCuvV9/myx14MBt6WrbtiXhjsHTM0H2r7rqDpDOOWM=',
+    contextRef: 'EX2',
+    type: 'grid',
+    wide: true,
+    text: '81t7YwRdF/S/bcL6.iIa5IYl7cOK7fELx79w6mG+rbRU3ielcv1k1eTyT29KU5BgloMeoq3lUbddw+SYkmuL6g7+rTJGcZrIoXc6FYdb9fx3p3Ry9gBhl8AMtLb9aSkZdgZjdCAdvCPEQxRSAcpVFYIIf6/ypPyhz3JFqLRw7WaKE+MRY7vyux4O6QZt9H2Lq8KI=',
+    fields: [
+      { label: 'SkHgQwUVgrqMPNRv.5edkIwvB3q2qfIMQIxuWVWUF7FMokb/WCGMXlIGEH1gUt+oR3hxBNbv+gdGpFe5G', options: [
+        '3XcDqAqwh0NreeGZ.eM9eRlkieA7L5qK9hTCT1Jw2qY1jSA==',
+        'g/poAmhxIdBtVv+t.9yauamGO7XW0Gk5ZFM3HuNSLXZMZW8g='
+      ], answer: 'XMnJyutY1mtZpDlp.W2l244Sa83W//TUuO56m92UJpzbY0Q==' },
+      { label: 'JP7V4vQ2Z36rT2/H.BIyAST1BxITmt92CeNDv4RwZcwhhRYL2iOPC3Oxh8EIDgywoIu0tyLXU3z7B/J80F6+9CmcW8hs=', options: [
+        'n+R+fPrk4/l9ZzDs.mlvRN/6OeEfVg8ekfqNm8jdjLGe5gQ==',
+        '6wfC+Ar1mdgxR9q+.MvsE3wdn5RPhc/EJnOZ+x7L/neq16yY='
+      ], answer: 'uoQWsqG+OIe+h2f6.9LuKU3beJxo+f7qFl6DZt+Qji685JQc=' },
+      { label: 'RlV+LOV/xzs8bJxU.cadbuu3OUOnWj5WkmXrytXsRjtj0joLmV9N2VMhQep2hBHWpUA2bWqfUqJvzizkMOpw=', options: [
+        '+OPcgvOuu+LpQ/i7.YxZ3+eNacMAPSiOeF9CbdpdTmEE6Jw==',
+        'PTm6KSl92cH5Z9fb.mkz6GgLZXXXLaQcoh9mq4P2OXnqcYe8='
+      ], answer: 'UylCyAwHFAiKMnjz.1twl/LPEsQEuLfqk3GuuQO33eljZDw==' },
+      { label: 'FVccmeYcrQeaPMFU.2iW269FC/D4BSHWdsxfkOJ05P9NaUfP790DcD7VbdUeYVyIbbGtHdf/pY31SkdOQ4Afy', options: [
+        'U+U9vQvAwdh7EdLh.sEpJ2z2EK8HnHMEa5jGuwrt5t4sIiQ==',
+        'nITERx0TWPTM5cW0.SEqwWZEBcnGN9kEZ3GrlHMAMrdACPho='
+      ], answer: '4obxpqZ0VoVOhoh9.QlxhPf3t4T0wWG4BmdOQ6dposwgDWM8=' }
+    ],
+    points: 1
+  },
+  {
+    id: 'EX2.2',
+    partie: 'nQDWZ16z/q1g+kDf.g2osvWvJvH09FIsAKF658lm2K7sYLTpj2lHgXhhiT7cfjtJ4L51nh5g1O4qhZS7ONwVbfa1S/XRQVG6iS2nEAA==',
+    contextRef: 'EX2',
+    type: 'entry',
+    text: 'g4pbhmbH/gJINRdh.KaWwNNt9gd6wG2u4wW3uVhTlniHcdIp/U5kjkSE1nNN1ihFnP04gJGnYYN/MItaIiVYztfcmaxESxKktdABbuLWRgE56kA4oyZ3gM+C4BHsIHxrCvygSIrk+d3wDJEW49FH0w0E3NBtNGhmYbYOwtvKYwgfeKkEKaXop9fx37q18yG0mfvu+EG9s0CUTfGTGzoTzn3MxumLeW7pG/V2FALs9iBOcEXw8AzkSNjIx3PHpmvBUp4xkPZq501NUetqm9CwVoFMyhupk',
+    journal: '/y58L50jb52CNTZZ.1b8U0y8kjwXJiw1y1id8x/nPRQ==',
+    expectedLines: [
+      { account: 'p6ChTbme3wX2CQeZ.QQnyvffkn+soH8z69OhQSVGYquo=', debit: 'TSogHMlNVrFjdk6w.jdgc7giXiZcFIaTMmhi6/QkXOo8E', credit: 'MYhFYndxPRUCcXL6.+CBXmI+J2hMBSp7s/zf6kHU=' },
+      { account: ['rcMDHI5xg4q2PjQ8.uiT33qx8brnsCYGtEIogR//9i+s=', 'yr6yo31UZGju/jD3.ji8yY8mPuLsMzBisH86tVIoCCg=='], debit: '5RnAEPYmz7knarIu.VHCdDg2UOW/0gGnLsZoCrVM=', credit: 'kJliqKZnAxgPfQ9d.wp5UD9AKBsK82aL/vzuPBR7YwByV' },
+      { account: 'nteeo8/4QaYsnMvU.v1Q1yt3uHiorwYW1RVVm9f2i8nA=', debit: 'Sgj3MMAB8GKu6urD.Fv4cKDtXcCTjhQ1SVtoCPVE=', credit: 'XsJTq1cUobkLrZ6C.oYuHUsiK8AmlaMSRuUFu8EmLDUg=' }
+    ],
+    points: 3
+  },
+  {
+    id: 'EX2.3',
+    partie: '4kMOmz2hv0bVzvB9.6JTr3YFqVd7chiNqVvm74nau/keJjr0hOWRKwvIDG/a9xclPLPFThx5uFPlzbhkKFNdNvPNH',
+    contextRef: 'EX2',
+    type: 'entry',
+    text: 'k0jcJh8nQKaqeVIL.HtDo6fU7Fajy7nuBDN8hwrroSK+qFA4jkpO4ir6CRGchI0V7dybMV1IE7d0/MPjDmSwp2W4FUKgvdwQpWtFOez5Nb4vFt2eeWEHUIJs0zGgTC5+rcUWRIrSCe4+Vk1qHfHP1Rz5cymTJpcdZ',
+    journal: 'QIuBlcLqQrBpOtBh.cgbfLAE+ISjdxoxk1dOvcDsv',
+    expectedLines: [
+      { account: 'VlWL64owZwqInPvK./gfVNZfpPldz565oFn6T4Bo7rwE=', debit: 'yDo8O9bjM/0y5CBD.fm3rp9OFauOFSccx5+1w/GqdwG8=', credit: 'qwDyqQHLBkhvRN2H.MeRl8hKFK6Kko5xSa1E1xLE=' },
+      { account: 'Aenii+3pQzRIMSSs.csE9pbnfe4JTJ7HfZ7wWjNHObEc=', debit: '51PHzYn/jxaQaKrC.ywPKvUWyhl/udzS8dR1wJ+91Ttk=', credit: 'JtqS/0quESgsNhJG.WKfsNT7ym4l1P414YMVUugo=' },
+      { account: 'UPg3R7pXzUNbbjdj.ClIRkw9x71cc5maj+ysOr+xmZ+c=', debit: 'VsfsIdhjn+JxQd76.b7wf88Y7vsIs7H+gzsSZIfY=', credit: 'jNbF3kfrSYgaSOjT.rB0Gqbe+CyiB84GcJYqUOZNZnqc=' }
+    ],
+    points: 3
+  },
+  {
+    id: 'EX2.4',
+    partie: 'm+HVIFq2eK+D4ozh.owJF6Ih2lpmN2BodpuTmvX8ZZESKEx8QS7/UNUIE3bHBH+HB5JoLQt6iUc4VWVty3okZpR4c0mdfgcWdCB4=',
+    contextRef: 'EX2',
+    recap: ['EX2.3'],
+    type: 'entry',
+    text: 'qytU3/xaKldm63wn.QJmZOHYcj5IDH2+K0SYdXaXBk8HPBqfsgs7d1pfLaeMPRBMEyNn4rdY72eKV5b7j7bgAKgZV9emkgUEmJdTKxOKXHe2vjsmXgqDwwCpOQrkvSEJsyu8K/o6NTEdl/c8Dduw5a0WbSsGl/RLtZXx5X18DyVN14Q1pRyBCR6SBX7Q0/nugdARgXYd/',
+    journal: 'HiYTBbTsI+eBlo9M.F8kIhbkTCTd8Wdy1SnKJg9Tw',
+    expectedLines: [
+      { account: 'KCUPFKybpIyGj04+.b/Vy4fwM+SVrmNOxlk0XwOrJv9c=', debit: 'sg77M/UjnJGD9yjH./KiqR4OI8gDsuzeM6IDKY4Yid98=', credit: 's3iJU09dmZBRvyv3.IOlM/t6m47R+/TJ5SfS2IYI=' },
+      { account: 'ylzUdkKB/dqxiavA.ZfQ3w5TcdhS9Tx2hTwPXT3DmHHM=', debit: 'DkRpusSm6I/dpHXd.AbeTcV5dHzgLmljm8y2Iijs=', credit: 'ATgD/DpCud//Cfye.5NYSUuDixXhhAkRcw18r1zwZKps=' }
+    ],
+    points: 2
+  },
+  {
+    id: 'EX2.5',
+    partie: 'Gqdyr237DIqOvUba.7sk5j+2KQIeCGKgOM/iNDG2Xz8A+Qxn8NZKH/9iItTfSukDQ3ju0FQ6oq3WQT2XTbMHiGo9LJ57r8INf5VRe7q3c',
+    contextRef: 'EX2',
+    recap: ['EX2.2', 'EX2.3', 'EX2.4'],
+    type: 'impact',
+    text: 'yy5/TvH2eav6jKLQ.E9QVzPkcKTZeSg2ghP1eH4JUyPlm6KJ7Z/KKh+IzD/G9zZOOg4/erR8/4QxM07iSTOGcBm8jwxvUTfYHAqVesiFBButW9ikbnUuNCI02jymf2rU0q8hhVkK789kl4DgUGPci6QUrCCxBPLueKiX/xJK7CcPStctAy0dcdGV9eSxJXaHXvEs6g3/Zrt3No5rUO1LPzooO47jp7o8iMwRH3YAidyU36V1ArCof+fGG0j7xqKefpxNcwnxB4w+i5m78bpiB0wSxIhav',
+    years: [
+      'r4W+gDsDfYgQdS2r.EXoQU1eCVZ/6wywJpm8NKPmCZE4BpsS7wVWm',
+      'mI3QV3XQ8HHT7fSA.jhJEQRdwNS9L4FPVfE2Fi/C7D9NyBa9IRGsU8kA=',
+      'O6nMvwWl39iSSwZA.ShZmK7BL+VR3+p0Q1mwGOw8f73m+8zh6CCoex7TJ5Z6PMX4=',
+      'CdB9cEjRkQvfohSL.f8+fM9VQzDM/rZe1CzowClLrbcLsoJKVOST9mfhaO4N8',
+      'NgxQXSHHTOqES49d.mykEIgLYTUAk5VBtVv1mPIAYxKjUHEHptxOzjFzmsfJUuJea',
+      'dmP/6xwGpMxPF9Oq.fMwSOBocSDso8YLSRhKXnaSxzMsF+6EpV3pTPgfCl3J/c0o+fw=='
+    ],
+    answers: [
+      '0RP0btcmC1iu2xnS.gvSlN3XdU8ueacijwpZV2uPoEMKO',
+      '2hJ39YomYNvc51/z.APuIzXdaWk5fdkvBJTprfh5/RNc=',
+      'iRTivk/DX1UROTLz.jHSv0NS74HTT7y8KjpKW2TISDpM=',
+      'sQ7K4DVQJbvi7iHs.dTDAQHnRAMEDFhE4Be4NtP8=',
+      'ZVdsphYuec9nac40.ltEnOnB9nRTnPOBbQwW5738VqWjT',
+      '8timPKbPRk/jKlrT.nQDK3aCm/yxyl5EgPNpsNmWacB56'
+    ],
+    tolerance: 0.5,
+    points: 3
+  },
+  {
+    id: 'EX2.6',
+    partie: 'SOTi16yfp70rk6+N.khBPhwiz4Muj8oqK/wbhS1HTweA0Lo+XoB4jlEG3FMEDA4k78zMrWt/54POh0GoFEfryVDoq1xWWNVmQ',
+    contextRef: 'EX2',
+    type: 'grid',
+    wide: true,
+    text: 'IsbEka31z4u+VMRa./3Z7wJHjN+PhCoiLT/0+AWLCHIf1FbZsZT1bwtKOizORyUnDKimA3plQ74Ts1pPWFMd0G4oM8KWHACGxnSLu+HTPUfsy34u4XMSqXW8MNDp39uTz1hQJ57NswpYMwfuYcYwr8jjXu9MwaefcHkf3yDihbw3fg1xImw==',
+    fields: [
+      { label: 'S4ef82ZF4CfT49cE.YtTVeXObxe5GfBQTFh4RltJ5rfSuI3EQRRJt4Z8=', options: [
+        '54DKGtrBXDSJfkgk.swS74VFX0HJ6q9zywP29WQpvw3nuvpgLRDmYZRBtvMuTnstbwBBUEuY5KWo40k5TeBl75g+Npw==',
+        '0Dwt9DFpC0mAtPOy.0/wQtt/FV9IZvtY+EiSKog+hIfDSWnJQsVFQ87/EUs1zLXbndRaM5dUEJbH3VKFzAhv1cw==',
+        'g4Gda66vgkZ/PNcZ.36nHRulDjFuPXtKzQc9eGqRJLpokXZzhA1h+RBJ+H1tIqzPoNZToVqTLJLY=',
+        'Trb0l2qJnwIkFI8t.6/+HB5tmUOsKTO4wWP51Mc7UXnNWanTkfV4zuadD'
+      ], answer: 'otksiFjWsXMpkKyA.C099SyoFzrmnTpmd9Lc6yf1mbwoDcQv8vBhqT7cU2KMb1oEHNqj1zymrJ78im+XimXDAtPib2w==' },
+      { label: 'xtlSpdY/mkEmn6UP.xHN5KHcYnjJDmvXlFO0cvuUs53fHDQZQEXJuzUao9CGABRqCZFPx', options: [
+        '/C9vP8Rv3lX5iu9b.wfQJFQZbP9RqviH7WEdH5/w28BmepOAPKloRAtAFSoA+qXga2lSocjunih7Y5ZuD+k8PPpAUHA==',
+        '7qSrg4pw2M+PGHxW.VaJnakgXjNIHGGg7QkED0odiv58RPVot2z77SWSov7zeUitaUTYS/7WJzOsfJ5sDIlII9w==',
+        'nw4TEel23m6oDlzq.eWdyPfzG3R/d/PH4eqwvki3FostyXH9btwsitjh9JISBgiDXnFPxd2hMEjg=',
+        'DBUT+5LXtOpY6CUt.5PWS9Phy82WZeqfk1k2g/1lafvZyDR9WSK1vilvW'
+      ], answer: '89Qv4/GvzVw3KZMw.9Sw79SmmbWZnD3K8mHUYfPHxW/c9ozGuM91rWEAJ1B+GGtFlIpONg4RrXHiwab1+zaQ3Yw==' },
+      { label: 'A11CszKWfTLgmuJv.9HkDUOFkXsT8P/v3APAdBg9UCwBKXAu1kq2i', options: [
+        'cbsWLj9uKeaPKyrl.B320Fxnsq1WPkluj6SSW3eJeLTGJaXbaS9PYDt3bjQpgF4QJZnBNZh6plxSIre3qW3IPo76KYg==',
+        'pAiqHm0DMDbXO+Rg.GUYD1kM3jRXTKI/MPkTt0EWmTBrV2A1mVzj0R2NvVI2DzYeh7ocQ9UkykvWy69NOaDALLA==',
+        'k2V70lamGwuLBzZ0.C9v8l4b51f629d9Wk/sBY/z4i9Q7DPcWFfScYZkGbVvNPwZS51vjHX/vk4o=',
+        'GJvejCDeUpXrUVuI.6T2B/julWkv0lJ2PFVQ3Bbcw3P2bEXmcVZQ+al6n'
+      ], answer: 'iwH4QlawmKMam3A3.wTM6UskbQ45Xb9fknSV3/iS+d0kcuOqQmkyxuyU9SYRnGAhdlhbPr/LuuLU=' },
+      { label: '66iwJVlojqwuxUnO.crP4UBrGqM8d5/F73v15gjbAm7qOUOD1HEhrpA==', options: [
+        'Ko3LC2rmuiQbj7cS.7pdLME9TYAKc7Eeh52gDe9RPtkOibT99QJ9yIsURYtG55sE63AUqddgRA3E+mWmzwfla9qplPw==',
+        'QKRS91NwVcERacLN.5d0G8wTlISuMkXr7xahj7oRu9iFpIWF6aJwv85WVx7KQbqGfYEel2y5WVhT+q+y8lpDYlw==',
+        'IyJifvnG/2Ruc8Uq.ZDjl9kaP7p4vpQjMEWPlanMmoJ315hTLMemLECZu+WUDDaJeO0x/fpaEG7Y=',
+        'TQEPc4xPR19VHFX2.kI2rdGDYCzR+azBCgu/lEwLog3i9+YZo6Pn74eoA'
+      ], answer: 'XYy3IWy4z5DNGPBY.zVqkGSU2ipp9poxaROxDTJeLewSHswHYSSl0vq8C' }
+    ],
+    points: 1
+  },
+  {
+    id: 'EX2.7',
+    partie: 'na/w7x6l48R3YKVE.lIZmTND1L+89i3T2Mw/LWuauhz0PSs3p+OLdEXpZjxMYLnzTwlL6HRBs3sO4eNjR4fXG',
+    contextRef: 'EX2',
+    recap: ['EX2.5'],
+    type: 'numeric',
+    text: 'FF4WSMvn/Alvq9c3.Y9yZilhm7tJsgthzW4IOFFwJdAxCisjcHRJK6kNlr8iSTOpTTdKtPY0F+64y5+Mar8THCXr8HoQdmM1FG/04XrI35cc0x5zg7jtQ0lF6ERBnUvVSkGpw0hLOhw==',
+    answer: 'o1Y+sqottPitHKdH.rK5Mb0EOKXf9V2OP2hh9NmWmaPNG',
+    tolerance: 0.01,
+    unit: '€',
+    points: 1
+  },
+  {
+    id: 'EX3.1',
+    partie: 'wX780kSM/Rh7z5Rq.bI8AFCSa3Grq7fVoUwgWY6n1dMzNLv2GRAYRocpJZsSzsAdeKCkLlf8JQCEgtIzG6yo5+aw/qhGMfI88',
+    contextRef: 'EX3',
+    type: 'grid',
+    reveal: true,
+    text: 'V8wJlcEp0D5FdfD/.EuoaqfjZ1rYzpqe9hK7YDiaBivp5jimuvbjz6PBTK72GUtJFDQ8Z4S5VcF4WVvYmkrID+4Mqwwykw4n3buR/fdZrhyKUN5WLbMb+LVGM0MpFijX0Sg/BljNgqTtOzY1wQDxKfNWLjGVFTOsoZXBTsMugVpS7nAOAeSSwMhZdWRQJpbo29uQZMiKppgoAOJqoeu1Li2J2qPtRxZHe8+6wMg==',
+    fields: [
+      { label: 'rslZC6XCwu+QvPsy.z3KI8ngQvVrY3r+R3SMdC/k6PA52cYVE3sWMcKbR+UupjDE8lc/xefGP399J', options: [
+        '8PIRdrOewJPMgqlo.+bZBcG0/RPEznXok2s4may6ngl6q',
+        'qsjX/zYyzoHzVFjR.7nubNonarbwBZUIFX323/EG0QEMqfA==',
+        'SILNi7MYsZeqcXjw.5I8O+OS2K9sA5GzuxYR9sPsoIOo3/g==',
+        'BAtVrI0NwDWyTVth.mDoZcGBxBzNxGGfjC8J4X0wrFuxjXDQ='
+      ], answer: 'E1xcBRXfrnNq8flE.YkyHV0L1kFne5hQuDc9sa/5s6ZvhIQ==' },
+      { label: 'vAnkG7ENcJMDT+vz.3IezA0clFqoNVhJmv0LUKnWiZw1fVuA3f2Sg0mWwderF', options: [
+        'mP30LSDi2wHKCPSo.q5DO9LFf+9gMOHbAyVSCA2Muo/i3YQHgaUw=',
+        'LU06NWhSWzA+Fl8Z.o0xczQtjIb3qqt+Jk3YBy//wpWXdxPnBXLS7'
+      ], answer: 'dmS6P8yxRPHZ3UjE.oJtbPbI6DT6D/tu0t6nE5uhy9V0W6YtelIk=' },
+      { label: 'YWoJTNFriL8yP1hC.95sByRj4bzPG/wdAbVv/FofD2NQevKv9JJW+FHYpySD0BcsVcd3MiFgzw4I8', options: [
+        'KwpysUIr3sl4PGwO.dycXIy2l0AmHloimIPH/IQzKXzsZ',
+        '+LfIPoB3dm09TUM1.dzfrcOR6eeIQVscB14q22YCN/U+GnA==',
+        'nTdTRbLsrefR55xJ.2utQAS6yrPCBxcuiZLZYD9KD8QZrJw==',
+        'dtCSQgag2TffjVIU.Hf5dUbQ1NSc88WOLbNnAMVUjx84nGew='
+      ], answer: 'Vs0bEPIx0EtCEy8p.xWfpr7Dio7pUbMQNvTBfnW4KcD0T' },
+      { label: '64uscMN9u4TWEbPG.5hOXKy8uZ656TuW5FRE8fvH4BObt2TgR5+LN29WcTh0E', options: [
+        '5ITd1r4TscvqvpS2.EccndPkwx1c0TMekZXGnc82UggJ1lN1xUxI=',
+        '0PG3YGkhcgGpVvCR.pakkXMcsSH+iX+KutMRiV/+i1+ufInn1OWhN'
+      ], answer: 'ymiI7Wizm9jjkqox.MrvcJLleMVCbII1Z3Dt9J4/FbDTWv9abs48=' },
+      { label: 'wRhjJUOpzaBUoEL7.1KGWmVhQhn4uSQDHIyEph8twQZwE0cTvTEnp3/+rUk5wiDCOGKDyH4oLD1Gc', options: [
+        '9SvpLYgoC8Ou+plI.owZI8p/lZ/4hqRBbuO1z6otj84uH',
+        'J+EkdyhEEAgRerBD.ia3mRbysLhF0x3sO+saXYLsogM9+Uw==',
+        'hzXbdomhPoGk+6Vj.+V0YGb8nia6mJ8kaxEyyuVLtEtqaNw==',
+        'VxGgawS8/FAacbfx.ZvSk3YQFuxWGRON2tQ7Q40o6+yaGm5w='
+      ], answer: 'rvPHG7fb3wOfGG3Q.JEBEH+qZbCqSXolFaLDfsiuSByjn' },
+      { label: 'l8GBtvB5ybSJv5ok.toRgY/9X+xVZYkUGVFEmm32vThi5rUGRtIE2Dof4wDWX', options: [
+        'qJ6hXoX5gNenM+UA.GCo2wfaFGi32m2M/PlopJd1GHJW9WjPq2DE=',
+        '/GTASifGD5R1uHpK.hKlEYh+3vURQ/yQKkQcdubjBbU7GsKvcYQdt'
+      ], answer: '4T1KzmJeXvyTA12c.eUz04JXKB/25uWxcTtQof+8nAkajc4T7T611' },
+      { label: '5A0Y3tvYnF9rRyCW.fpNh/VDJZ3+/X0xz/tOHxmhmv4Lw55kWzLL4amw8wsjfMshn7UPQhWhFED5gLBPA8sWUV9nN', options: [
+        'Yq5y1FU0g80EMH13.rN1dPXSj5jrlmpLG3vbaFqvHFJp4',
+        'ynl2htjRGiUfQTV6.Q3Vk6pehcsgEJ7ywVZ+hZf85nY5p',
+        'ixbJKCQZBCphkGD0.OtR4WZlut93S8jOqmuZkSmFSI32y',
+        '9RYPEYLxEevy1x1m.k4KCos4mqk++eHb1kfwd+mTqACDK'
+      ], answer: 'kXs5iknfTEFhGOru.v/srm8ESdm0ihxRbjwRc9nVGw1Wf' },
+      { label: 'TNJANd3X6aDSzYD8.6sVmzH9W84D+DMyMtdGI0S3YtEu/sAGgI9cnpZt/x4LWXaUCrJRtKrok2QRSk+AzHPEwVyc=', options: [
+        'uwZaInRAkaBXzn1u.V04XKrB7a8HdoR1D1AnRdwqZXhPA',
+        'FOSjBqwTdfx6tosg.9Bz9WT4Se6WC2oTZl0E7RUDG62Uq',
+        'bRNfMIkHYq5GyV6p.5GLZUFZjNH+RXN8GoWjYs9aSfzDO',
+        '5hvFihAfuixkXQdB.ZyMNLDs9pZY+Y0q8NwUoU9JxAOPe'
+      ], answer: 'vf1mdqp24U6pZ+DF.loHsMBHLcxFXEL10dAp8NT8bmYfs' },
+      { label: 'm2kmpbm9edJzGdRR.HfxUwGLzi859CYIGPtBUovq1MDLP4tmtBKOQW/kutY8P', options: [
+        'UQZdbDetpKKDKKXc.RMrLcrx+QwmloLic1uVmiIATSGMCLbxjukE=',
+        'MYH9u3AU4OE38Sx7.8RMT8Qp8FTNelaU85ZMUTTvsi5ZvFo1iTLa/'
+      ], answer: 'GB1+7VV6D6kSZFOQ.1QpJ1oFD1wjmnvyfOHHOYS6coUCjH4DUlgvT' },
+      { label: '0aC5/E+WS7SDAd2a.1kYcGU7XDqnKHry2dF0NJJbbgtH1MwgvWgZnE2zLwCko6gQQ4BhEqU1EEybg', options: [
+        '3+E+F5BJCheaEhXn.qOuC3dOp4JgvyQ/8N7nuJmOlL8tc',
+        '2a9re7bkTakLk6XW.yICTG7v77kN/iuignK4D+UdYuF762g==',
+        'jtPYwqMUMiu7UlhJ.rJbUaVH/cX58ceASN6Mz0LXlyznxSQ==',
+        'bsuNjK2tBCwgGP+s.ygdpvQHHFdFyPL/3piLb9TzGod4kMxA='
+      ], answer: 'I5Vm5KTklgUoySQ2.vxsr0O+O1y9h/fFb5dcGBFtMxEym' },
+      { label: 'v4yFz7dxoy3I1Hmh.HPHLMTjNvj5zFB3OaaK+SN2wuEVyQf5FICkhfDWLIAt4', options: [
+        'jjqQfB3hPFeCioVi.g/Zwy0EbrIlpDFgPCWqvF3OJWVpmPtFaP24=',
+        'Xi36Tt6p4Ok8G5LT.AoGD4a78zqXy0ZHFfLSbcqkBvaoy51TAUPGB'
+      ], answer: 'psfxzUDaX8EpA69C.Laj2XauOK0KHAXvu1MHXQBmy20TDUzzgV72C' },
+      { label: 'q7w1eiKzt/Ncu/xF.FoXxZnD7hKbOr2A3OOC/0pCn+mDdASNQRhIM16yikSNB0Adok6EJ8bX3mLO5mwI=', options: [
+        'gAGxAICfQ/xUh7l5.V9t/vSf/t05LJCNXUZ1dNCqRqsjF',
+        'rgF150V1iUydG9kR.E2ZaoIhMw49zy9DQGx0Vf03BftQ3VA==',
+        's2+u/KepnJtYLQlT.lX1lcozunQLB1WNeZTTQOuw4JwChIg==',
+        'Ekb8YS2igYO6iReP.BQ9LdrfW12gQbxTX3QfxaKTK9O+LtXU='
+      ], answer: 'vRJQI1dwTbtEeR+3.Sg5WDCY3diQ1EKF9/I5+tgHP63EwMQ==' },
+      { label: '3M23ctZc+hTT8IGq.9fpi876/Ck8XN490wXLHz/0+gUs/N4/RnubS0D5E1/pk', options: [
+        '624RP8hySOtg0gmc.exOWaEfVaRrm5lImdq+zcRFOhOePBB11kJg=',
+        'dGRdd9tJx8AqxR9+.7BJAfG0yoVXwrXVr5q+XMp/VyFNFLcX8iS5T'
+      ], answer: 'mDIDIpEOtmcmbmem.ZQhZ3bvEiA8upH85gtUdez3paGosjjDeLu+m' },
+      { label: 'D3p5B7rzsyAr0WAz./QIH72QkSJO/bFqPSrkOiVuemNh9hOQEJd3j45yAaFiNA5UuX3MfCRaM4kY5Jl8=', options: [
+        'Xl7YkZAvwTvUHhqS.4nWV8/hcKarQDS/5RJmRTH63oo2j',
+        'xd9HI2LHDtrjQ40F.8KcQud3wPrlQAjZ13JsSQH4zaUs6Ig==',
+        'EDy+mfbYpdUEdTVF.+Ej5ZWm4aqgsEDpZ+o1Pc/dyIMKrmQ==',
+        'XJTBZd//SMiMLIDG.gTf+sBJKRgmvCyAa1Usb3JcEf65yp1g='
+      ], answer: 'fJ69dOI3fgiRo9Xv.6Ns/G2YteIBUj0davl67zYkGBkyt9k0=' },
+      { label: 'MvtAxwi4rZrMVPkC.jjZpZw2mR3PnMO4+k7RjNuWo9fNbq1V4ICvFaWdlhKPw', options: [
+        'EOs6is4k1Gb5FpTW.K48GqCixVz5Y5juowl5GuP4kFj+j3CBnbQE=',
+        'UCzBEJ1DDRJcvG0U.7w4FJBjzkjqzJpZ0xqWG0rBamTSzKgbv+U/5'
+      ], answer: 'e0GixzMkKWuMLBnv.+bOSUln2DOqzxWtKp3V9FqhMwdREfTArecre' }
+    ],
+    points: 2
+  },
+  {
+    id: 'EX3.2',
+    partie: 'wPmt5fjKy5VK7DMe.Ur/S4LN42MaVUZ6xAlFDm6TkrGlB6PBgBiIC7idUOB8y7KmqiXgbNldzq02LV8EMUI5B9a2tnMjFtPgtqV4owjIm4RMNaNF6',
+    contextRef: 'EX3',
+    type: 'grid',
+    wide: true,
+    text: 'wGrEF++BVEjhR0sp.UxHqS8B+umOCmVH55HdFmBQvSkgqPmd5s4KgiHdQv6DXMCMagDmsixdpIRxHKonIewy92qf5kE+nP7rjDHA02+f8Eu/G46req76yzwcFlY+Lra1D51qqqKJUL8jvOMDIIo8v5n8+LL+mINgS1YV7pZUItOkm9Xc/d+4i8dU=',
+    fields: [
+      { label: 'J9KAXtlHWaLmuMvg.V5hyu7Rvc+E/saotsoyL3mmrtxEvgzvDtMn8vbKymopQHVb8rzCVmZF7smD8sQN9fkzp0UxhSRswfQgVq9/75D39wg==', options: [
+        'x4Wn9jkb7A2Sm4uD.TPaIti7gmpyTqFqXdPFT9EADlJd3DsJdmw==',
+        'njzS0EAcfiWiL/yq.8jfuYp2rYPxtVpoIomEKL5CNH5SJf+w/qPU='
+      ], answer: 'qV2KGolhK9Cn2JkP.nNqdHTVYwZ0VJF2KHxb0RfiJhyGQ0sC0/g==' },
+      { label: 'hlSxADzm3mlOwmkd.B7+c+OyE2taQ6DuPKtqerMEn/yhlDqTFe9NXrMwq8LWFFXMwX04l41s=', options: [
+        'tpwQzDjKbrorJRBv.UrQv4PiUOEpMyDG+wP4Lo3tPcJfAl0dbWxbG',
+        '5jpioN2wP0fF/vZj.aTls+65YQrR1WSGmC84I/UuM5YFJzonGOCTcUCz1h8mI',
+        'XiUVvqdV7QiXV5PP.+19gOIClBRnuNXqrHKYnS1T9bWTlSbWvUVa4rrhOPn34a8vq4moj',
+        'LP0G2sJzgQNVCMOG.P2ratH1Cr7jmVN73ZSIxftCgqTHL5OukisO9lco='
+      ], answer: '3nv1cxWaGKbQCmaO.OEZpD3M41jiSnThYkaMToWaIFTHmUGM6wPlx' },
+      { label: 'ZedXmUjhvDN5UfTO.kJXtUu83cLsI1r1vyxV9t0Co+sDfrgLXMW9ChfamrHtfcMqiFiVHEZeid2a4XrBLZuWZjkKAUHfbHQ7vWjYNdh68V0wl', options: [
+        'cpR9Od3cMGtdyVpH.Bb/QLgb2fYMu6qRA2W3zRDm5dKtzRmij/A==',
+        'r/YUjb68Rwmx00WS.ZQ/XzDNCYTPL1up9drwDysePdG+XBdEdZ0c='
+      ], answer: 'cJvA9fvAx1qvJ788.I8CKxeZ7jh+e8LdVp9Tvanwnf8AhjWyaJrw=' },
+      { label: 'PMJz+CxIq6Iz/TaD.v2CRHUsqqghY0wUlcBOiVzakQMSCnpDcF4X5bU/Di19DXpNCSxupjo5Lyw==', options: [
+        'MnAn/WyXLub32Qo1.r5lzgDpFDCyOoENYCnBUnqNv9gA3cRIDsBxkKnQ+kLid',
+        'lVT5LICdNT3czYTq.3payqQR1un1+OWuYgP2fQzcFIsTJFWTUrjzSJZnaJt+G1pQqUy5J',
+        'TY52vs/ilW383ut5.IvtG7vYRY1fA12P+5wpCTv/kIetkBum1if+qESV/eJXrLoXEKH+y',
+        'CcFa/itf2lzlZ7U9.vJ/fJSfRaxWKPSXc3aOQIAdqsXEfKR6/bPUl'
+      ], answer: 'T/WLdNMFgKR/hk/h.ASIKvazcRha5FInCPSVoCZ2Ncnez5i48n9tB/NXWtPsT' },
+      { label: '/vuc+GhS6Ni88ZZ3.iwRetcAuhRLntYZ02xzR4slzCM0ilouE3S5YNXLDThjDhkEB1mlUzX/048RTMloa6RFTaZPtyX7F+fEy8FvMN8MLGgCV', options: [
+        'oCXzdSKxK/KRqy59.9juigtyKxSoO/9eKOjElCnVO5atpAwhiFA==',
+        'aPWgG2BkvTqnlz5f.T9I9yLJLz21A+XvL4uEJ+LqD8QdyOKtgOTM='
+      ], answer: 'm8aMgVhehiXA8kf/.LC6BCTqt7XZdHBkDjIMKQejWamfAw9Ogrw==' },
+      { label: '7LgwcFdOD5QWiUu/.bqBpbOZmdS6Nt2V1nAQGbEC1d94Cc9/TSGH9NUZ1cDsHRWtHYnvs5i2jgw==', options: [
+        'eFNHik64C7BfToTv.gJLmyO6o0k/H+3IQaXM3DWC7razuiPml+1yX6GGR5IOvukKQas5ajchJmQ==',
+        'mbeRiUo+B0eRPYaC.QK+k6EWA1TiJ205+fobEusXDq8CJ/4JrxV3e43IlffwX+kPEK1I+0g==',
+        'hLbDu4Fq+R0/FFH0.tzkaXSt8mE0Fh0YMQvs8lgmR/ILu4NPYaWzSbw0=',
+        'gsIB2NP4N6uWKcT2./c+WBLBV9zPIrJ7qappPqNqLRX9KqJjgW8c5eQ=='
+      ], answer: 'n2Xl6sPhyi7Mb4Lx.JYerCMlwycvq887uTEUnHd+yMI3xl/CtY1SKBIgvgcZB/ULqxRv5JCC19Q==' },
+      { label: 'Yc4tnmPH2ZqHkK7b.u+bHa3EqgJ0CtlX8vXlexB5J780M9VeM0gVBigGGgZaZBW6nx1LFSy92fKxOoQ9GwNnvDY0CKr3zaXDmeamKevKKiA4eSw==', options: [
+        'njnGmiCxLR+ET+Qs.pTxxOqARrgYRK/jBcRcmUiCsIMK2ndGcIw==',
+        'Rsx4EUqxGqxqD6lJ.m8LvIhO46XN1jI3BthzZ6VY9fKl5ct7l+Lg='
+      ], answer: 'ZsfvkSY8i4o7nr5o.7Wz0LJ1g71oc9ppLhcdklv5t1CHk98PTFqA=' },
+      { label: 'Z6bCcmkXm2wziJD0.1JQY5zi/BVNFfO1n2q6VkbkaajCDGGHW17985deElnb5U83XFypuRVw3ndE=', options: [
+        'cQVcRketMtaSHyV+.jlUrDkOCs8FNk1QR2Z7R7hq3O4UakCqIdgOH44aqB7XjDFQvbYP2',
+        'LbNztv+Zc4b4p5y1.aVShEaDeFIQcmhrhYix7LwHiTpL/Tc1Z0/zhM02gmW6ynvasyKWALR4=',
+        'HnU6tz7CTNtJXpJ2.nC08/YubQ6FsrwhnbXgyCUSnDp6eG08H+v5GeA==',
+        'Ht6CPN1M7OzavvOG.fiyvgQR02u6ytaT2mMaGVuZJ7eFLYD69AZbf'
+      ], answer: '42Zoo7LlSWW5B7hL.05zBcOhhBZKxJEh+m2juxYTqw+2V8mfhG3gcAuGRTLzFIWCa+Ymq' }
+    ],
+    points: 1
+  },
+  {
+    id: 'EX3.3',
+    partie: 'ivZWcXKI8EKjjkRu.GhzRZAQXwOLzL70cK4a83JHvgq/h8eVd8iWLGzznJqUPkgKG9VC8Y3kFQ4BK2mvWwAb8mQ==',
+    contextRef: 'EX3',
+    type: 'qcm',
+    text: 'qxPcJZFaU0x3JF/4.A60LCKKu0X1DyEfTPmw8qGJ6Fr7uLfbchyVIQN9CWBlSX0wTjck/pweJfBL9AzihZRd0um/GX2FGtoiHUjdhFG3WHvlYdz1mmQeKa3q8PgwF1yEOhga0mx67udu4mHY133pPmrarKDBNUg==',
+    options: [
+      'VxxwhHdry6KNrywy.7TcwxlcPwAPZ9CvYvBGFI/NkfMMPu1yqNpsC6J1E39ja+0W5py9Oh5rkBoWcx/PlqWMM1mm5E3Hi9UADRR9P/ohsGG/WRDN0QkDZgbLpAnhqSPov1xJsESe1cb4jlgAoO4p4oEj36e/Tgkhyo48Jt2YsRTUeDcyOYFXdnlE48qkcfI3GmKP/hsDjBzIA8ZN6EHFeuD42JFLw1mqqgk/YLP9y1/LiKlVkTvSM2LnrGcucTZBHvapT7A==',
+      'aA/2QJWKNjbqlw3T.kEXdpDIyid6wwBu6zrQJtWg1OMkojXF1pF7lc7f0+BaNtXucKMfOXxaWCxp+J/E3J0zxKGsckPzsRtogFDuCLHya8pkL0CQ97gyGXKPHEd0teKiT3txRtQtuZzvRKDsHhRd2VvGrkSyJx7cp',
+      '/Jn9QdoUb1lwjDA+.FyF9ZZgaxZCnI7kG4w2Jwlode+8K2lkFXI5SEzC8MVvCO3suN+1mZLHgQSCfGrb8xleJcHO7uOLc8XdGF7XKCg9WaT2wtAj8bfS4ByT1a2s3f13JGjJ9HcjiD3ToQm5PwMhxUW3c+s7zcrEoQfflok4=',
+      'S9DVkrWTexTcbukJ.JH/tawaee6mKYKF67XzsSI3jHOqzbkIJpJ0bR0KdfaSqd00x/YwrcBzaibldHAVmTZ2vvMLAqFWWrPvjEB11+P7Ftmjh2ad2VaXpRyVuaFoMhawRxZ0y5JX74GnX4FX6E23uDW9rff+Djm4='
+    ],
+    correct: 0,
+    points: 1
+  },
+  {
+    id: 'EX3.4',
+    partie: 'DVTLMjVjriYmh7hS.1u4195DDu8ajP8vfQ1u7uADbzmb2sf/MRHnO+uy8fgZ0FX+p78AUa8/0mun/OSibCB6h8duR2w==',
+    contextRef: 'EX3',
+    type: 'grid',
+    wide: true,
+    reveal: true,
+    text: 'rRQ3q5byYf0W/x6o.yU66klG6L7QzodVQU4nkN74NZE6JoAJwMPV40XnzmI9GHR+Nse6sxB0gPltMOztUtVQ4shgUkWh8QL3H16YiKZF+8pLe/8IWE86VrS9uD4xwCRo7A0w//yK9Bo7dvuLShv3Xv/aYDWlhUlSI2NAwOUjAUU05KXbLvhG7OzWPu+B43+wrzDqRH1iEHvoXW0IEO7gCOTFfnp0Fd7OHYM8/j6JquBYwKp1gNcB0K7fniFTcgG9N7CESmPOA47eUuzxyt1YUv0FpAngndp3Ams+u3lc=',
+    fields: [
+      { label: '6U259NYcDUWb+2TG.WiG1u3uM8680u2C1BTHwsrosvuRE0NjGHszcb9+IXhdQzkfn660=', options: [
+        'gete8Th0UghIsnm0.AilTYhkfmrlp8I9rCpfrVzCjt4yu/OFUR7s7I/3z9w==',
+        'G81X9X411JIjIIQp.euHhYgJqfp//ne/N9IJ2QSo9IUZju9rk2bHlA8V0oG4=',
+        'Q6JGXwzaw7I3CSo6.UzAVw5YlmcLQ2KKen5bqUiu6TVim3iCoRuKER9POz0qeMJ29gFM=',
+        'Elo80q3ZGGLdJp5Y.BgBKYA6moXRyTGe0C/V2OA1nc+O+yqG00uq6Yqe6N6hzKyZ3KUi4',
+        '3bUtgBuZSM3Nb2S3.KhUM6V65z+KW4ET608s7n18WIznMhB1FK8ZlSNK9jF2SrdDts5Ay0HW4w/Hzh7Ws9bKTMJE='
+      ], answer: '9eki8SdjcKOtinBK.qSS8ky53IZZ7i8hq9/0tARvVVrHWOxjESa+u9dFuSg==' },
+      { label: '+vCtVriZT7MHXm/H.0UO8BbH7R+7yk4VdsYKbEFDWiQ8ecnZZuRLsD7P/Vx43XS3UazNs+tiGCYu2', options: [
+        '3bNx1UCDreVbH9Dk.cOzAYk4zoIHY+j4Ls+fQU+bRVIOCOEITkuXyd5aj+Q==',
+        'd/iyF9lEFy8CT663.2IIGltpiU8ciXmPIPaEahOC6+fMTMElvI1Os2XBloDQ=',
+        'TRTOiISXPQ1jH1dZ.sHL4iMF3tZnXUG7qgrUYUbQ2HDNOQghTXT7O4PRpwTJNSCSEVrU=',
+        'KsMT/RDa51OH4KcU.srazHKW986FI68H/QQ8LKWfu2i1LL3BXQbn3Xq5T2BeisZhmUm4F',
+        'rnev+fRk+CmVvK86.ilyrWeYykVIeWccjGUXb3LYa6msKbMUaANt9WMR1stnNGUlGjmjLmH1hxHA6pgVKlBKnJFI='
+      ], answer: '96sIGj//eJ1OzpWT.6MeF0jZwFM4wn8HXo5oeoV9gGTxi1xRldGBxRpDoCA==' },
+      { label: '47gRUVdyPjo/zU1K.aEwUAZk/7p7q6tQXEiKwqslcCVLw1aGYBj0mImlSONqlgYuNvDnM+3rjZq4=', options: [
+        'gEFTPJZdFiUyLCbk.BUlujdb/D2Krj7cj2I4oGIHGbu3J+GiAu/PGwqGWLw==',
+        'GXDm+4Q9JH3+eE58.epOkC9iuPytZ8KCfvYHwlaXyRS9MWEB//Ddox9raoxk=',
+        'rWB+XXUcdWup3YH5.ivuZR46wcTYhpggi7oOv13DVkqykfQ7NbLqsgjf/BHvukGR0WKU=',
+        '3HVQfbZGI6wanYcG.3T3tNztkWqOeEW/6cSo3kdh7/bSpgWDrfRuFnsUqakBH+YtfSu1N',
+        'xXBVFw1i3YU2U0EN.qgKYi0DXwgu6CEEu7nbNOOZJ+4Oa43/zCwE7B+Jla0KWetmapbYmbIaF+1nL5gkzn9CAlfY='
+      ], answer: '2qNJ2TevA+pjq0fJ.jK4kAQmOuTeN0T8KHoEiRpJ3B3fgFQKbs+3ETqBywA==' },
+      { label: 'dLr0ua+xk55PFIZQ.hNfo2o0jdB9JP7VMAXmiJQjousSdOHggwf2awFEBCGhT', options: [
+        'z6m6YEIOrBFxd1eD.P1LQ8wHWNrP6FpvPZEsdPBQJ+5dwh0SyZnc8xlYxhw==',
+        'bL1jwzK8GwyWQ4rI.+EehKdh4bp3Q1WtTP4hSlfl3ND26lV9GCNaSZUXkLAY=',
+        'Uc351jws4VjyNZJj.5go6XRFvPo1/7BFrAmEQh8FUbVpdwGOFZmh0/LNy2Q+67Ih9PLk=',
+        'egkideWwL79qke0p.5pVR0vGHODAD6fS7SsUn3CXO208N+cVsRie+MTp2p4qny7cwyJvd',
+        'wftaiFtDXbpB+Z3V.CmuHkHLl28kx1H4cDuMbJZxBzu6w8YCY+YQ4HxjQB3xBoWL3sYzjKfhfsK5SAz+NOtgawkM='
+      ], answer: 'Rt/MhMe1FQD4VLh+.2wgOOucMS4TdDWEAxFuFgxv8d3NMqi98uIsvRsH1FrY=' },
+      { label: 'd+qbwwKamOCUEfkb.2fEIDl4ESaUgEt/CIRpwRseekCGNcO1oG7QtpnGF9stfFciBri4EnelHjgc=', options: [
+        'gzAkDEtgg883mwkX.sejjkQrGCBnO4n9PrdFF11uGcO4mjwcRN65lAOnHrg==',
+        'pC/gDhRiHPXG6lwW.6cpfyF3GLJHo3H1RHGLUJK36+6ySCKg9mjCDVRIv71Q=',
+        'gLmu4lzc5+o8BAYS.kc+Eh67qX7f5XlErRUDlCGNibnmm6lo5kKPu7xLozKOVPs8DEPY=',
+        'WLXD8TUmaeKNGZq8./rye9x4nZ5a9l7KBbwlddA3w0lb9KlG6CsSc5FV8Q30xnXImaexl',
+        'SCsfLKBHg8tQN2k6.frBWUWoFow1yo1A7U5lzKAO+LW5PU9Vdridj3QrNaoZFFlPztHTURidAex9iZNBOQyr2d44='
+      ], answer: 'VPqrYaJBIXgDLxjE.VbIt7GDyfZHmcQgi5PC6KiPeyT1Zt0Enh29OUGavPMY=' },
+      { label: 'VXx7ECBqRaTz38vP.7MPn4bZFtilhil9cdyQLdFIQBa67Ji0nYA==', options: [
+        'CAs3WU2zAY6w3ykQ.UXVGdCOg6a2TLm7Eu314mcPeB6J30tY3K8L8YyAmGQ==',
+        'o6CTEs8HQ6lg5Z1g.0LHxTlh9N3ObSe+OlFkcuK9UIIMEW0wDv+pnbOuY37s=',
+        'SjMD4bN6JbviICrq.Y55oNmBE7mczJZA/HeDCtcBtCuSbsSh6hZ/Zxs6EcIpiwsqtw8s=',
+        '/JwiUaPJByYuvRKk.AmCM+LcwgnykvYuErgyWtMdaPU6OcqKUr1WDZ+A8fF4muqrZm+Ai',
+        '7JFJqmuUUe8uqciQ.m23XVAenIvJFTwn+ziAcXTPawGFCGML4Sf3iGPc5/9UZOc0dMNI+deBUpc7vE/gGqVXZaso='
+      ], answer: 'NYQDfCwrayNFH0Hx.xRIlQRsoJ3RQkEd2Fj9P8V3yEhMugfFNl1lc23dcWE8=' },
+      { label: 'R28DmUBl4oIb5q/9.ilz5szt20c3bZHF3BRfRYnAYtv84G/0W4N2BLOIw5YwrigRC', options: [
+        'tF95HOKShxL6B9uw.RWJOaPOe7R8oeHl9K1HO3moio39dFjEKphe2L+sl+A==',
+        'fkuYsA7tyZ1OpSVL.kmXiNr2LbT7+yKZkdaiU9nQxbimK0n3LGOk/tImZd7U=',
+        'W0+wv/7SK3s4HxaP.6Uu/BocktDuXPWf/mCFECvUy2wa1RwX5VZEziyXTS5m0I6be1Es=',
+        'ht5RDki57Z51PblM.jW1FajeojwcBnd1k7Mo0JqwXXyJ8URv8q+IkAp97yBxXESBNZxdA',
+        '2l2+2fHOaN2NLGsP.TtwcsOi4cVD7hwzVjgzUhxsEXmySnIbsKTrM49MAD3A/DIakuBWrYPtvhAgNXLIXyZCl/kI='
+      ], answer: 'kyWJtpi75DS4sg9M.a3jl7l1wu9BjNykuu8O6uMKvyLyJGR5VdgPrqx5XIjE=' },
+      { label: 'wU8gXpegiZPlUprL.3IdNCj/f31ccn+puWYDH3ldbBZPqIlZFVNtbgi/1mPnzZ1E=', options: [
+        '/Lo0iDSDkZhNCp47.zGcIi1eLcUrq7/HoWgt/i0g+8F1uQWB3IXLWytINUQ==',
+        'ermkrLLcv4lapsox.q+ALZn5KY01sFxpBEScuvIkz4KuYdy0fgueJ4NYp5Rk=',
+        'KVIsA3HseGSZJ3RW.72p5pX4THt7m3zvuHd+SELh5/mIz+pZPTpQtLWBHxmYXbbPYW2U=',
+        'P/viaoEC7OEhDAPv.2TUK0i1EyRvT2K9SPyVW8lIhAVysLwnPAaaQIL90VbJ4RrdvgVAt',
+        'YLbCe9FDX9grLCie.VSWOREy4HNi6XzeV551ZtV1N5hMYHCH91WP+C17qgeKFl3xW8BJNFduIqR+n3TV2H/xOg+A='
+      ], answer: '7wmW5nny8r+VfUec.TUaWyu+YKnR9V0B0PMNR4A+qJGaTgCgSA6t+F6+k8Tk=' },
+      { label: 'SeAquJtvYVtZ05+g.SJi7s+A4Ags3yuoPcapMWXzazcjoUeT0W0k=', options: [
+        'WyITfv42mhaATdYq.cDvHndMwn5mCgZsMzp7tuLTRG3BssByA8EqGehbrug==',
+        'TNiFUkTYHa4k1p3+.pVHcQHDSF/FMOI7aMqD+lxogyRnagHvgQ7KGQ/bv+jo=',
+        '/XcSOtIfNLCFQb/O.RywA/tgtRHPe+dY6qSTfg9bonvMsmp9j+rEIZS3j0ie5j4NTlYA=',
+        'NFK1ePXX027dJ+Jk.PvjGmeAMcjkGfVORuG0h0Q0ZEcN14uBoeLVDWoE51z47HdNt7gcj',
+        'ey7UcDqdYZ2g6nEQ.L9LJ1p4q0VnJdGx+4YRYVW6QESpiG6VZmiI6tKOQirmddq5L+mijpWGMG6qe5kIOVtoqob0='
+      ], answer: '+P3lwEnW3L8l/6LB.lDCbReNwFlHpaCBLyDWFao9J/h7p3tFivwjuSg2oBWI=' },
+      { label: '84EkLc6ojbuQjbE3.oosfwJpU8HzzJG+szco4rzLnkNJZy50cnbVYJaFTQj5XAhPWXawNcFluSjr9kT1ENrM0DzD4mQ==', options: [
+        's1zrygeuF/GoYY9P.+v4EUdzeTps2onH8tdJBjdFed76nUJVLP1wV/qP3OA==',
+        'CROGgNqKv4/dcBMR.rqYIR7ETncwaHkqW3kmxiEGfRaL6y5vzaN3KZsyT90o=',
+        'VT2kl8WNhtVzGLA0.Z/UlJp0FU+Z9LnRFtnpIyLFiFzyfEh6YCSdL7dGz7R9PN8gWR6Y=',
+        '/jcRhytVMGnyMDK/.uAn3GGijTCL3U/KqLb0megQhwtLozOS2WSIHf3sp1cJu3plTCQBy',
+        'TSavpAHGOYUp+Sps./5kLD/5sSeVW+mYM/V6IQcAApSfprSprc5dyrb2OnJK68WASDmWeSc7lQwyXMPZzTC+SxZ4='
+      ], answer: 'yMoraHFHG0fPEyIr.iTIR77UgX3WRD9Q2hoIBoE4WoijnhNELR0RZGt+aQ1o=' },
+      { label: 'YfgKD2OGqv9fVXAL.5SWNmr5nUp/PujgEUYlIu4DNADxKgrsP7jNVMiNqrFLc86RXLrTL3eiU6SxZOhrBh+VX0X4ItWLys8de+gXiid++KA==', options: [
+        '9STESYhzoWyNK4qw.LzZgiqZPc1nwKl0nSEZbNyrKZ/QcRcYK6BZbLo1IYQ==',
+        'N9tMCXm5+ESYl0Iy.GMENPHwzYgIWwm48erQHZNxCzVY+o+bhqvw24hAj7Mg=',
+        'EK26LMLqLdVfIgVv.ZCUSL8u59zlB0uFiQ47z5q99/ybFModT1RrYavscv4H4O9+cb7k=',
+        'lSQv2nUSRoNeCmj+.OYaRrITtCcDli72+Ou+Vat2xC6T3DGglg/YmLblSfBZpN+OwtWDU',
+        'tdh7cUgALaZgvFiy.wHJoFr+nmSrU6kH4iayIIgAxXN5+qE105sd06zLu8YveE64KNhJW+5ftgFZCQMi5U5EpmfI='
+      ], answer: 'AcUs1XRofWmuR1K9.pH4wSGDVQ+3d9T+cw5p9vU5wDyZtbc7p9NPSXxRwcTLWrDS/64Y=' },
+      { label: 'bORIixnH1hLYPyGX.4WZT2ZobCOuRpbZFMInknukobidisOSZectM3xdL', options: [
+        'mmRpEMZ4xvO1pvOv.OJnM9aqkf+DdvFeh0K16733JhE2OLzRVotW68ToZHg==',
+        'UcoYTE3kCWTJwczl.krD90kN7Bh3E4DTz9aV7YutDhowvZaHUxbqTcy9gPe8=',
+        'E4sADrCKKYygkikm.AftHvuJWLoMdEXEKDkE1Wo2nBGPD+iEwW3ejRsd1wN8prD6U2jI=',
+        'xtp/QbMmZU06O579.KwRy5AxRKCj/NhRJbycFzmCetmEd2ix7mDb1BCuHgIaXWXwMaB1k',
+        '5U67kLC/NbI+x940.0/469S0baTX/w+VS9rGKU2wcdXxHz5duZLzbsEyTKsysyJdO7e4T2cWvuVWAS8qGInF0Seg='
+      ], answer: 'VD04wymOL3dOQ8xC.BjTMnsj9Qe0iJzlEgR4cVPh1s2Q12+ExeTpg+AuQVslVUkMbMu8=' },
+      { label: 'ZYWVsofe0/MQqQbX.OqiWVDlB4D4w96v7PbyVliOW8IFxuRRfKXa+bXRUA4cEPNi+', options: [
+        'BKjr8oMQAWnWM89D.4UpySCdW95jYzSf3tJO63gk98W17pEaEMARGu0z88Q==',
+        'jOH97oRliuowePiT.lZX+DE7fhwkPFMqwKrQou5EepCw0l7JsHNQLJurBfPQ=',
+        'hF2ww7KTfG/oOFrl.5Eo7s9kX9CQWmmQb7h8PENxbevIkfUEQlPTH8y9vf/8UQlNhfng=',
+        'nT48Gz5piQdprF1T.W4TWJJNpBLJAZTHnFFJJSmSEpTvAdDP1BC2aZU6/vfj5bdFXbS0O',
+        'OpHVmj+BQoNjbJ7T.chdIAo28XKJb0FcCWZ/Qf6TY+jDNzuMWIdUJEXN3bA59/+iI5SBLxYIPlcuQymCmPpD2IuE='
+      ], answer: '0oGleRNVLmxb614X.F05pea+pu4Ti6jbOOf3JeUJDvr9C+5o1dqg65BL7E2Ze931ocEg=' },
+      { label: 'CHcKCBPSGMSw6a+e.pI63L91ExPrliFVmYJL/ICW1/+eS254hn1KIGifdOGg=', options: [
+        'FSKVg9LGqOo0ChCw.G+1p6PDAmjdVSfGxCh2Sl6v7uunCQyAKvcI6MK9ERQ==',
+        'WA+hrgkELjy3mezf.VgylL2yTVIWmb8S9C7nQCVn426ljHV3yoo0PYuFr9Bk=',
+        'CT/dUpORbJu5XLB8.e1CP+wBzR7NWD3AD2Yh2HC/GFA6f96IPUPcATtkXShjy9CTLsY4=',
+        '8XX0M0OMGjVdm/AC.LiHt2f+F7wc15DnFMeCvqabXKpkqnQ/DukciKiEkFxB7Q+FHbepK',
+        'leLQ+pieOuZAoAHO.1Y7GCR1GJhLvHeNc+W2POvuuPL3VGUrKebx7otyqvGui4yAHZrBb6ZKewjmI9edJPNtBDzs='
+      ], answer: '/kDXOQn+1QuiawCW.1fX5aJt6cIE5J6P5qZBDJVhhxyZEizUVrB9FUY8HnlD9q1opIGo=' },
+      { label: 'JfoV4z1cCZR0rh5w.oP0R6PxmQkTN9VnBMkYWiRuoHVs5gYQyOlHcvIULcD8s9ZI=', options: [
+        'Jufe9WF8W3nj+GLo.nwfyCTNDc1fzkd/dYLzg+i7FgSOQ9l+eVN20mRM2LQ==',
+        'HTueIf80BN8hexAO.ekCDS374vFEphLA9WSmiJ+tGRDJ56D8VHHYnlyGw9Vc=',
+        'PVTRQeffEt84kq8+.Tud5ktiLHcC275l86VtJSK1Ki66v5KICHFSr0DWM8zv0RmtFkyA=',
+        'o4XTTCjZ247KIfZK.nqfkOwCVVa6zZpkbSHW5/KVTtt8iEkUObKzdBVNmpF2htAi3MFfN',
+        'Af3Nv6MXUaJH6stC.VE371ZTMoPrdBf/hzkuRBJhnRa+qKJXU578hM7u5wmRDs5i1L9KTkI5x3MAu2IJy/h8x+ao='
+      ], answer: 'sBmO3ld8NI2+1DcD.TtmUuMe5OFbpbTu7yGBdAL/0ZM6dj/OIRB9oSjLLLeSXHhpHPxBn' },
+      { label: 'u3fhaupOH6PC9Guo.ke3KlSRq2pNGxbhPc3vC2IwxhxxPLF+7Y1UV4/bcSX4=', options: [
+        'gbTzp+KWwbOQPTsi.KC4L++UX+ffSQ/7L68MIPMnTt0zttHMjUyPfCYDgKQ==',
+        'PqSiux3HqnoXhcZ+.b9v6ptoRA/eLCr7xMsqeewBo0atI5ncI6PzIvYQzi9E=',
+        'fW4bVFClyUS9ASWa.la3bBr5sNcDmlnDX7xHu+V7L/nhcGdRxfimQRHfXAqWugPLLurY=',
+        'j9OV21tEzVxHw6sM.zJjDv+0FWJwuZqs7/nxOMzsLIflAaHDCaqCf2QuOuVY9T+QpcDii',
+        'J4r6SRCmFIdXD1cj.AocEXxr61rrt1MSCqEyvhCjgX3LJ0q0b0MbS68kX3SpohqTZcYzSfYjtfkrqDbIPqwUBYEw='
+      ], answer: 'AdF9hqRJ+93onN6s.63WZpd/JFHIUL2sIFdtG1ldgpeJVdc7lGZqIpQDC1SupTqE1XaLf' },
+      { label: 'EEa7ZZj64SlWKO0V.0KzElU7YaI77kEQRcl/yhjkyWw/heryHP6wFJ75XXa0OEIT7w3Gy7LeRDfM=', options: [
+        'ITNPMTqrEkWEdOvU.xjUh8gbQUeS9MiwAmwbOV9H8g6rgL2pVsJ0l1vtvAA==',
+        '4aP/j7XwSk+Et/+6.b8atPJetLRq2mhBHKjWWvkrLDgyEcwn+qALkaGfwjC4=',
+        'eDdoKyFViRAI6KoE.3Q5DNjCNCdbTMbkZIBkMo3gF0Tci/0tl6khelg8ng5uOZx4hwMI=',
+        'dXZVnBYjdrWerPMU.HhdeeMdzLl+a5oRI89oJCmNFhOAgBPfcAlcRtVBAelIYQ6m03UTj',
+        'Zedf80321bLZ0tpr.KTGNefvWiKnEOq+WKRdWHSY35ZYAfF8F4IRzVIejBv45sV2bYZBFerd/1Q7h9ut1TErsJaI='
+      ], answer: 'WIXTDUu+mLqFmaJb.KBfISVeLgP6von121jf17Tm04phUrcbfa6qinM6nyh3mlT+8Ni4Exrhj2ew6DDb8Q30ajJk=' }
+    ],
+    points: 4
+  },
+  {
+    id: 'EX3.5',
+    partie: 'MYRPlThPXbanq18d.Ke9OGQmJ82Zmyop/YVLQWXSsDEqZWKtZtsPZI2zKFb/UO8TXluSrZb3YEQKKJhDiuvSl2dbf',
+    contextRef: 'EX3',
+    recap: ['EX3.4'],
+    type: 'grid',
+    reveal: true,
+    text: 'SPorQI3AemYQyVGi.kjuGWi4DFT6nTYhRchuSgWEkBtsbPamgUXz8lL4QoL0sTd5pA9pbNw2V9aQsaH+6DZEsAKglcQHxaMex6DrkLhvlHN1apZLISFFuJ5J6aEPYpuB+9kI59vXcwEVh1h7aXhnMneWB+aeoHRFeMEUsu+UjRtt9h8iaWSPSZax+kDWjeuslGZN8r22E7M/dQdOBFLb4EMCDXOg2hN0v97WJfBzS3LVCiMyjHvwv1zYO5e0i50HWCw/O7NYUiO8P+UNc3nHy7UhPqA==',
+    fields: [
+      { label: 'NYbGygg96p5i96GC.c2Nt5l46Dv5+ezVucliTEdl2KD00EA4R8+NZLxzaszNSx7hBZHQ=', kind: 'text', answer: 'yLWv42EQoL9O/pv+.kIlC1s/CBVVgdf6n7DmXLT/R' },
+      { label: 'zWwY+x5vGbZCMOY+.rPZXLJPYswfzhqjFPVHQwbAVCD50RIrHx6jeMkjZXdozaco/F2C5T4PjsGnn', kind: 'text', answer: 'M5nilNAfqR96cYpO.pObAPT+bhT8oxTd/1SVldAAb' },
+      { label: 'zyhTLgwfyGedAtn1.BoIoMZjHNOmalFPcGC3wsTPfVy/csk3V40Dx2Qd2l0BzhzeKhNexhZYQD60=', kind: 'text', answer: 'OMw8iQuMS+CPLNCa.OfZ2cU/5cLNKUwywKjsZPj8/' },
+      { label: 'XXBLqcItoroQpODK.QWfgeF2JikcHrwx0SEcrwf149l2Yda/HEQ==', kind: 'text', answer: '3XlLDR6H6s8GYDcC.BQsWDEosPJkZPs6hHx2Mw9R0' },
+      { label: '63BbLsziDS1oiDkl.8rWeFYsL0rPSI45gyt8U8kVf8JnTi7f5FQ8idGg726KBWZk=', kind: 'text', answer: '/v7zq4YtvB9wHNug.Zsdp4w0WoYfAktbyE6zMI8g8' },
+      { label: 'QHkn9v26UM8ajsnn.XX8dY1rfxZMldJMh0BRuSImy/BXYpM5XBYC3fQJjUrmj/GnUqDfIlIACzoVneZ9OQaVLPDlvlw==', kind: 'text', answer: 'cBqH2UxFyxqMIQzS.fG8ipAUm8M2FVqhWiapXg9NH' },
+      { label: '3jKr6eb480Salwxn.kD7thvu491YHwts2vnoZeCzuXO5KZ15ZccR7qvW9MBoBbb54', kind: 'text', answer: 'K9mW/sWoyIAahQdo.9CVCk/0av+1fXzls8t3qGogO' },
+      { label: 'tIhpWvuaVFVPVgih.tuPH9d8OOZr4iMxAxMQzXF3nyW3UGhQENDQWseKtPI0e9/0=', kind: 'text', answer: 'QFBWGeUTjrs37+La.8T22kc6WRUXk73zxjEeH8Q9m' }
+    ],
+    points: 2
+  },
+  {
+    id: 'EX2.8',
+    partie: 'DAbsiQduvB+RLh39.m6TTs0PAHUEos+0NY9vpxfUG/3lWtIfpZLKEhtwhTfD3mizhNXXmZzTHSA==',
+    type: 'grid',
+    wide: true,
+    text: 'IBpd0+twDVSDkx32.GsCWJORWfq5S6IBSdycW+D5G8fV7wk0sQBAgiO3DVNNsX7hzgzNoROkWZeTGOmSAEGnPkPEjPgsPQBS1aRPbMIjMAvVJUsy6PzHz18gE9pPP/5LPCy6fCfGED+qQEg==',
+    fields: [
+      { label: 'YPaKMC3FzkHlLjss.UJRYrqUVbvTiaJAjVJd7Gmia1zgqHgv4zLG6VIRdqILf18v2LIcEOZs+4dduL929MIC29NoobEyFI/3sii6JkiqYX6NBFhwitiKTwKVQGBv0RWwHDXMhwsHrJjgC2RepNveQ03yl6ESCK7g8+wNclfjQMNeGAhX1TWKl4xUl2mHC4lrK', options: [
+        'XXLucrKBWDZhRFhc.Z+5TwUOzkXRvu/id2rylVHrMAso=',
+        'tYwpmUZowu19J0cZ.MF7WvP0QZaDYrylKxo7NE5u3tyw='
+      ], answer: 'nRX7zjD2ymSBvsdQ.BRtW1ElA6GvBCPB2iFvPV3SEBe8=' },
+      { label: 'Qw0ScMUav6xLZELw.yoXsK4Cqbm6GtNIx1DoHJoEmruiPLZ4jST9PL5lxAP2G7BUaTEMnBO8e9DtUAbHrUovMWFMfr0TsfAIAoN5AQMc87kXw59SooQKksPO/VOT1L6xoiWl+RmpD5mE146rpl4D+mbZ4nJ9rGBYFWUNtxdh5QijfbSpOF28Y9g==', options: [
+        'QJFqIMJagFa3or55.LOn6XYTLaVSqmQ34nLnT+npXzz8=',
+        'UStPbz0l4v8bjjrM.GG6Jzg02pC5KvLbY1TV30Z2pVxE='
+      ], answer: 'SRK8zeTpdsQAJYaS.mMbExrekDS+nWVbl+oivUiHbPgc=' },
+      { label: 'HNxPCl0yK68fulxU.qpEmR981zY28ZCP0yNfyrLQSCtQsHVD4cAdZF/KKB/e0PnynT/zFpFgYa/oMM/1Qr5MBpE9RDJ1UGjuv0shS4hGKID3WB+JQvWgPUrf0MFaE7WegG6G2duaEotVbe+leSW2H4HHtVIHZ3/giaM9WKnA=', options: [
+        'z1xu37EWtDX5XNdu.6L/naIn7gltVVnihHAoWKpuMtZg=',
+        '/nWunRadlJhd2X1K.Mylv23Kluhp8lAMbLCzINzPRkzc='
+      ], answer: '6XjldCERQ7pnhuli.WBzIAlMz/8vh5smixUbzG1kzNcc=' },
+      { label: 'jaeDNGFGuvOeeuFc.ehBWo+zsg2Fxzj9faIG/kb+tUXd8rYbd69Qv2JiDYOrgmnPvC+HshAIclALAtJ/Ghe72JVHOa2F0+w6K+d5mSTX8R9bZzc1OM/2n4HBASnEAAlI65XmwjVR09OoFijXV8U0=', options: [
+        'eBOa3UB6uvPlZA75.7mbpXsKPEPfr9bKFNSiHyVnLzgE=',
+        '4KZYFsnC2GsMmmIm.hfx7Iurjkjx1R6TLoGnbKsd0uEU='
+      ], answer: 'mlZRGK369kPANNfz.lLR1t4Bwey5EJJu2/Pw+Kk6Sy1o=' }
+    ],
+    points: 1
+  }
+];
+
+// ============================================================
+// COMMUNICATION GOOGLE SHEET
+// ============================================================
+function jsonp(params) {
+  return new Promise((resolve, reject) => {
+    const cbName = 'cb_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5);
+    window[cbName] = function(data) {
+      resolve(data);
+      delete window[cbName];
+      if (script.parentNode) script.parentNode.removeChild(script);
+    };
+    const qs = Object.entries(params)
+      .map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&');
+    const script = document.createElement('script');
+    script.src = `${CONFIG.SCRIPT_URL}?callback=${cbName}&${qs}`;
+    script.onerror = () => {
+      reject(new Error('Erreur réseau'));
+      delete window[cbName];
+    };
+    document.body.appendChild(script);
+  });
+}
+
+function postData(payload) {
+  return fetch(CONFIG.SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify(payload)
+  }).catch(() => {});
+}
+
+function sendAnswer(o) {
+  postData({
+    action: 'submit_answer',
+    email: STATE.email,
+    classe: STATE.classe,
+    application: CONFIG.APP_NAME,
+    volet: o.volet,
+    partie: o.partie,
+    question: o.question || '',
+    reponse_eleve: o.reponse_eleve || '',
+    reponse_correcte: o.reponse_correcte || '',
+    points: o.points,
+    points_max: o.points_max,
+    tentative: o.tentative,
+    temps_secondes: o.temps_secondes,
+    session: STATE.session
+  });
+}
+
+// ============================================================
+// SHUFFLE — randomisation des options
+// ============================================================
+function shuffleOptions(arr, correctIndex) {
+  const correctText = arr[correctIndex];
+  const shuffled = arr.slice();
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return { options: shuffled, correct: shuffled.indexOf(correctText) };
+}
+
+// Appelé UNIQUEMENT après déchiffrement (sinon l'index `correct`
+// serait mêlé à des options encore chiffrées).
+function applyShuffles() {
+  QUIZ.forEach(q => {
+    const s = shuffleOptions(q.options, q.correct);
+    q.options = s.options;
+    q.correct = s.correct;
+  });
+
+  EXERCISES.forEach(ex => {
+    if (ex.type === 'qcm' && Array.isArray(ex.options) && ex.options.length > 1) {
+      const s = shuffleOptions(ex.options, ex.correct);
+      ex.options = s.options;
+      ex.correct = s.correct;
+    }
+  });
+}
+
+// ============================================================
+// UTILITAIRES
+// ============================================================
+function parseAmount(v) {
+  if (v === undefined || v === null) return NaN;
+  let s = String(v).trim().replace(/€/g, '').replace(/\s/g, '');
+  if (s === '') return NaN;
+  if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g, '');
+  s = s.replace(/,/g, '.');
+  // mini-calculatrice : l'élève peut encoder un calcul (ex. 125*13,2)
+  if (/^[0-9.+\-*/()]+$/.test(s) && /[+\-*/]/.test(s.slice(1))) {
+    try {
+      const r = Function('"use strict";return (' + s + ')')();
+      if (typeof r === 'number' && isFinite(r)) return r;
+    } catch (e) { /* on retombe sur parseFloat */ }
+  }
+  const n = parseFloat(s);
+  return isNaN(n) ? NaN : n;
+}
+
+function fmtTime(sec) {
+  const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+  const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+  const s = String(sec % 60).padStart(2, '0');
+  return `${h}:${m}:${s}`;
+}
+
+function fmtNum(n) {
+  return Number(n).toLocaleString('fr-BE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function fmtPts(n) {
+  return (Math.round(n * 2) / 2 % 1 === 0) ? String(n) : String(n).replace('.', ',');
+}
+
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.style.display = 'none');
+  document.getElementById(id).style.display = 'block';
+  window.scrollTo(0, 0);
+}
+
+function updateProgress() {
+  const done = STATE.quizAnswered.filter(Boolean).length + STATE.exAnswered.filter(Boolean).length;
+  const total = CONFIG.NB_QUIZ + CONFIG.NB_EXERCICES;
+  document.getElementById('progressFill').style.width = (done / total * 100) + '%';
+}
+
+function startTimer() {
+  STATE.startTime = Date.now();
+  STATE.timerInterval = setInterval(() => {
+    STATE.elapsed = Math.floor((Date.now() - STATE.startTime) / 1000);
+    document.getElementById('timer').textContent = fmtTime(STATE.elapsed);
+  }, 1000);
+}
+
+// ============================================================
+// DÉCHIFFREMENT AES-GCM (Web Crypto API)
+// ============================================================
+async function importKey(hexKey) {
+  const keyBytes = new Uint8Array(
+    hexKey.match(/.{1,2}/g).map(b => parseInt(b, 16))
+  );
+  return await window.crypto.subtle.importKey(
+    'raw', keyBytes, 'AES-GCM', false, ['decrypt']
+  );
+}
+
+async function decryptText(encrypted, cryptoKey) {
+  if (encrypted === null || encrypted === undefined) return encrypted;
+  const [ivB64, cipherB64] = String(encrypted).split('.');
+  const iv = Uint8Array.from(atob(ivB64), c => c.charCodeAt(0));
+  const cipher = Uint8Array.from(atob(cipherB64), c => c.charCodeAt(0));
+  const decrypted = await window.crypto.subtle.decrypt(
+    { name: 'AES-GCM', iv: iv }, cryptoKey, cipher
+  );
+  return new TextDecoder().decode(decrypted);
+}
+
+async function decryptNum(encrypted, cryptoKey) {
+  return parseFloat(await decryptText(encrypted, cryptoKey));
+}
+
+async function decryptAllData(cryptoKey) {
+  // === Quiz ===
+  for (let q of QUIZ) {
+    q.text = await decryptText(q.text, cryptoKey);
+    q.options = await Promise.all(q.options.map(o => decryptText(o, cryptoKey)));
+  }
+
+  // === Contextes (3) ===
+  CONTEXT_EX1 = await decryptText(CONTEXT_EX1_ENC, cryptoKey);
+  CONTEXT_EX2 = await decryptText(CONTEXT_EX2_ENC, cryptoKey);
+  CONTEXT_EX3 = await decryptText(CONTEXT_EX3_ENC, cryptoKey);
+  const CONTEXTS = { EX1: CONTEXT_EX1, EX2: CONTEXT_EX2, EX3: CONTEXT_EX3 };
+
+  // === Exercices ===
+  for (let ex of EXERCISES) {
+    ex.text = await decryptText(ex.text, cryptoKey);
+    if (ex.partie) ex.partie = await decryptText(ex.partie, cryptoKey);
+    if (ex.contextRef) ex.context = CONTEXTS[ex.contextRef];
+
+    if (ex.options) {
+      ex.options = await Promise.all(ex.options.map(o => decryptText(o, cryptoKey)));
+    }
+    if (ex.years) {
+      ex.years = await Promise.all(ex.years.map(y => decryptText(y, cryptoKey)));
+    }
+    if (ex.answers) {
+      ex.answers = await Promise.all(ex.answers.map(a => decryptNum(a, cryptoKey)));
+    }
+    if (ex.journal) ex.journal = await decryptText(ex.journal, cryptoKey);
+    if (ex.answer !== undefined && ex.answer !== null) {
+      ex.answer = await decryptNum(ex.answer, cryptoKey);
+    }
+
+    if (ex.expectedLines) {
+      for (let line of ex.expectedLines) {
+        if (Array.isArray(line.account)) {
+          line.account = await Promise.all(line.account.map(a => decryptText(a, cryptoKey)));
+        } else if (line.account !== undefined) {
+          line.account = await decryptText(line.account, cryptoKey);
+        }
+        if (line.debit !== undefined) line.debit = await decryptNum(line.debit, cryptoKey);
+        if (line.credit !== undefined) line.credit = await decryptNum(line.credit, cryptoKey);
+      }
+    }
+
+    if (ex.fields) {
+      for (let f of ex.fields) {
+        f.label = await decryptText(f.label, cryptoKey);
+        if (f.options) {
+          f.options = await Promise.all(f.options.map(o => decryptText(o, cryptoKey)));
+        }
+        // Un champ à liste déroulante ou de type texte attend une chaîne ;
+        // sinon la réponse est un montant à comparer numériquement.
+        const isText = !!f.options || f.kind === 'text';
+        if (f.answer !== undefined && f.answer !== null) {
+          f.answer = isText ? await decryptText(f.answer, cryptoKey)
+                            : await decryptNum(f.answer, cryptoKey);
+        }
+        if (f.answers) {
+          f.answers = await Promise.all(f.answers.map(a =>
+            isText ? decryptText(a, cryptoKey) : decryptNum(a, cryptoKey)));
+        }
+      }
+    }
+  }
+}
+
+// ============================================================
+// ÉCRAN 1 — LOGIN
+// ============================================================
+document.getElementById('startBtn').addEventListener('click', doLogin);
+document.getElementById('emailInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') doLogin();
+});
+
+async function doLogin() {
+  const input = document.getElementById('emailInput');
+  const errEl = document.getElementById('loginError');
+  const loadEl = document.getElementById('loginLoader');
+  const btn = document.getElementById('startBtn');
+  const email = input.value.trim().toLowerCase();
+
+  errEl.style.display = 'none';
+  if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email)) {
+    errEl.textContent = "Encode une adresse e-mail valide.";
+    errEl.style.display = 'block';
+    return;
+  }
+
+  btn.disabled = true;
+  loadEl.style.display = 'block';
+
+  try {
+    const r = await jsonp({ action: 'check_email', email: email });
+
+    if (r && r.error === 'locked') {
+      loadEl.style.display = 'none';
+      showScreen('screenLocked');
+      return;
+    }
+    if (!r || !r.found) {
+      loadEl.style.display = 'none';
+      btn.disabled = false;
+      errEl.textContent = "Cette adresse n'est pas reconnue. Vérifie l'orthographe ou préviens ton professeur.";
+      errEl.style.display = 'block';
+      return;
+    }
+    if (!r.cle) {
+      loadEl.style.display = 'none';
+      btn.disabled = false;
+      errEl.textContent = "Erreur technique : clé absente. Préviens ton professeur.";
+      errEl.style.display = 'block';
+      return;
+    }
+
+    // Import de la clé + déchiffrement des données, puis randomisation
+    try {
+      const cryptoKey = await importKey(r.cle);
+      await decryptAllData(cryptoKey);
+      applyShuffles();
+    } catch (cryptoErr) {
+      console.error(cryptoErr);
+      loadEl.style.display = 'none';
+      btn.disabled = false;
+      errEl.textContent = "Erreur technique au chargement. Préviens ton professeur.";
+      errEl.style.display = 'block';
+      return;
+    }
+
+    STATE.email = email;
+    STATE.classe = r.classe || '';
+
+    const a = await jsonp({ action: 'check_access', email: email, app: CONFIG.APP_NAME });
+    if (a && a.error === 'locked') {
+      loadEl.style.display = 'none';
+      showScreen('screenLocked');
+      return;
+    }
+    if (a && a.status === 'completed') {
+      loadEl.style.display = 'none';
+      showScreen('screenDone');
+      return;
+    }
+
+    const s = await jsonp({ action: 'start_eval', email: email, app: CONFIG.APP_NAME });
+    if (s && s.error === 'locked') {
+      loadEl.style.display = 'none';
+      showScreen('screenLocked');
+      return;
+    }
+
+    postData({
+      action: 'register_app',
+      application: CONFIG.APP_NAME,
+      nb_quiz: CONFIG.NB_QUIZ,
+      nb_exercices: CONFIG.NB_EXERCICES,
+      points_max: CONFIG.POINTS_MAX
+    });
+
+    STATE.session = new Date().toISOString();
+    loadEl.style.display = 'none';
+    document.getElementById('appHeader').style.display = 'block';
+    document.getElementById('headerEmail').textContent = STATE.email + (STATE.classe ? ' · ' + STATE.classe : '');
+    startTimer();
+    quizStartTime = Date.now();
+    showScreen('screenQuiz');
+    renderQuiz();
+  } catch (e) {
+    loadEl.style.display = 'none';
+    btn.disabled = false;
+    errEl.textContent = "Connexion impossible. Vérifie ta connexion internet et réessaie.";
+    errEl.style.display = 'block';
+  }
+}
+
+// ============================================================
+// ÉCRAN 3 — QUIZ
+// ============================================================
+function renderQuiz() {
+  const q = QUIZ[STATE.currentQuiz];
+  selectedQuizOption = null;
+  STATE.questionStartTime = Date.now();
+
+  document.getElementById('quizContent').innerHTML = `
+    <div class="card">
+      <div class="q-head">
+        <span class="q-badge">Quiz — question ${STATE.currentQuiz + 1} / ${CONFIG.NB_QUIZ}</span>
+        <span class="q-points">1 point · une seule tentative</span>
+      </div>
+      <div class="q-text">${q.text}</div>
+      <div class="qcm-list">
+        ${q.options.map((o, i) => `
+          <div class="qcm-option" data-i="${i}" onclick="selectQuizOption(${i})">
+            <span class="qcm-letter">${String.fromCharCode(65 + i)}</span><span>${o}</span>
+          </div>`).join('')}
+      </div>
+      <div class="feedback" id="quizFeedback"></div>
+      <div class="actions">
+        <button class="btn btn-primary" id="quizValidateBtn" onclick="validateQuizAnswer()" disabled>Valider ma réponse</button>
+        <button class="btn btn-next" id="quizNextBtn" style="display:none" onclick="nextQuiz()">
+          ${STATE.currentQuiz + 1 < CONFIG.NB_QUIZ ? 'Question suivante →' : 'Passer aux exercices →'}
+        </button>
+      </div>
+    </div>`;
+  updateProgress();
+}
+
+function selectQuizOption(i) {
+  if (STATE.quizAnswered[STATE.currentQuiz]) return;
+  selectedQuizOption = i;
+  document.querySelectorAll('#quizContent .qcm-option').forEach(el => {
+    el.classList.toggle('selected', Number(el.dataset.i) === i);
+  });
+  document.getElementById('quizValidateBtn').disabled = false;
+}
+
+function validateQuizAnswer() {
+  if (selectedQuizOption === null || STATE.quizAnswered[STATE.currentQuiz]) return;
+  const q = QUIZ[STATE.currentQuiz];
+  const timeTaken = Math.round((Date.now() - STATE.questionStartTime) / 1000);
+  const isCorrect = selectedQuizOption === q.correct;
+  const points = isCorrect ? q.points : 0;
+
+  STATE.quizAnswered[STATE.currentQuiz] = true;
+  STATE.quizPoints += points;
+
+  const fb = document.getElementById('quizFeedback');
+  fb.className = 'feedback ' + (isCorrect ? 'ok' : 'ko');
+  fb.textContent = isCorrect ? '✓ Correct.' : "✗ Ce n'est pas la bonne réponse. Note la question : on y revient en classe.";
+
+  document.querySelectorAll('#quizContent .qcm-option').forEach(el => el.classList.add('locked'));
+  document.getElementById('quizValidateBtn').style.display = 'none';
+  document.getElementById('quizNextBtn').style.display = 'inline-block';
+
+  sendAnswer({
+    volet: 'Quiz',
+    partie: `Quiz — ${q.id}`,
+    question: q.text,
+    reponse_eleve: q.options[selectedQuizOption],
+    reponse_correcte: q.options[q.correct],
+    points: points,
+    points_max: q.points,
+    tentative: 1,
+    temps_secondes: timeTaken
+  });
+
+  updateProgress();
+}
+
+function nextQuiz() {
+  if (STATE.currentQuiz + 1 < CONFIG.NB_QUIZ) {
+    STATE.currentQuiz++;
+    renderQuiz();
+  } else {
+    const totalTime = Math.round((Date.now() - quizStartTime) / 1000);
+    sendAnswer({
+      volet: 'Quiz',
+      partie: 'TOTAL — Quiz',
+      question: '', reponse_eleve: '', reponse_correcte: '',
+      points: STATE.quizPoints,
+      points_max: 10,
+      tentative: 1,
+      temps_secondes: totalTime
+    });
+    document.getElementById('transitionScore').textContent = STATE.quizPoints;
+    showScreen('screenTransition');
+  }
+}
+
+// ============================================================
+// RÉCAPITULATIF DES RÉPONSES DÉJÀ ENCODÉES
+// (montre ce que l'élève a encodé et si c'était validé,
+//  jamais la bonne réponse)
+// ============================================================
+function badgeFor(a) {
+  if (a.skipped) return '<span class="recap-badge skip">question passée</span>';
+  if (a.correct) return '<span class="recap-badge ok">✓ validée</span>';
+  if (a.score) return `<span class="recap-badge ko">${a.score.ok} / ${a.score.total} corrects</span>`;
+  return '<span class="recap-badge ko">✗ non validée</span>';
+}
+
+function recapBody(a) {
+  if (a.type === 'entry') {
+    const lines = a.lines.filter(l => !(l.account === '' && !l.debit && !l.credit));
+    if (!lines.length) return '<div class="recap-empty">Aucune ligne encodée.</div>';
+    return `
+      <div class="recap-line" style="margin-bottom:5px">Journal : <b>${esc(a.journal || '—')}</b></div>
+      <table class="recap-table">
+        <tr><td style="font-weight:700">Compte</td><td class="num" style="font-weight:700">Débit</td><td class="num" style="font-weight:700">Crédit</td></tr>
+        ${lines.map(l => `<tr>
+            <td>${esc(l.account || '—')}</td>
+            <td class="num">${l.debit ? fmtNum(l.debit) : ''}</td>
+            <td class="num">${l.credit ? fmtNum(l.credit) : ''}</td>
+          </tr>`).join('')}
+      </table>`;
+  }
+  if (a.type === 'impact' || a.type === 'grid') {
+    return `<table class="recap-table">
+      ${a.pairs.map(p => `<tr><td>${esc(p.label)}</td><td class="num">${esc(p.value === '' ? '—' : p.value)}</td></tr>`).join('')}
+    </table>`;
+  }
+  if (a.type === 'numeric') {
+    return `<div class="recap-line">${esc(a.value === '' ? '—' : a.value)}</div>`;
+  }
+  if (a.type === 'qcm') {
+    return `<div class="recap-line">${esc(a.value)}</div>`;
+  }
+  return '';
+}
+
+function renderRecap(ids) {
+  if (!ids || !ids.length) return '';
+  const blocks = ids.map(id => {
+    const a = STATE.answers[id];
+    if (!a) return '';
+    return `<div class="recap-item">
+      <div class="recap-title">${esc(a.partie)} ${badgeFor(a)}</div>
+      ${recapBody(a)}
+    </div>`;
+  }).filter(Boolean);
+  if (!blocks.length) return '';
+  return `<div class="recap">
+    <div class="recap-h">Rappel — ce que tu as encodé</div>
+    ${blocks.join('')}
+  </div>`;
+}
+
+// ============================================================
+// ÉCRAN 5 — EXERCICES
+// ============================================================
+function startExercises() {
+  exStartTime = Date.now();
+  showScreen('screenExercise');
+  renderExercise();
+}
+
+function renderEntryTable(ex) {
+  let rows = '';
+  for (let i = 0; i < ex.expectedLines.length; i++) {
+    rows += `<tr>
+      <td><input type="text" class="account-input entry-account" data-line="${i}" placeholder="Compte" autocomplete="off"></td>
+      <td><input type="text" class="amount-input entry-debit" data-line="${i}" placeholder="0,00" autocomplete="off"></td>
+      <td><input type="text" class="amount-input entry-credit" data-line="${i}" placeholder="0,00" autocomplete="off"></td>
+    </tr>`;
+  }
+
+  const journalHTML = ex.journal ? `
+      <div style="margin-bottom:16px;">
+        <label class="field-label">Journal utilisé :</label>
+        <select id="journalSelect" class="form-select" style="max-width:360px">
+          <option value="">— Choisissez le journal —</option>
+          <option value="JOD">JOD — Journal des Opérations Diverses</option>
+          <option value="JF">JF — Journal Financier</option>
+          <option value="JA">JA — Journal des Achats</option>
+          <option value="JV">JV — Journal des Ventes</option>
+        </select>
+      </div>` : '';
+
+  return `
+    ${journalHTML}
+    <table class="entry-table">
+      <thead><tr><th>Compte</th><th class="r">Débit</th><th class="r">Crédit</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <div class="sum-row" id="sumRow">Σ Débit <b id="sumD">0,00</b> · Σ Crédit <b id="sumC">0,00</b></div>
+    <div class="entry-hint">Encode le numéro de compte à 4 chiffres (ex. 6100) et le montant dans la bonne colonne. Convention : d'abord les comptes débités, puis les comptes crédités — mais l'ordre des lignes n'est pas pénalisé.</div>`;
+}
+
+function wireEntryTotals() {
+  const debits = document.querySelectorAll('.entry-debit');
+  const credits = document.querySelectorAll('.entry-credit');
+  if (!debits.length) return;
+  const upd = () => {
+    let sd = 0, sc = 0;
+    debits.forEach(i => { const v = parseAmount(i.value); if (!isNaN(v)) sd += v; });
+    credits.forEach(i => { const v = parseAmount(i.value); if (!isNaN(v)) sc += v; });
+    document.getElementById('sumD').textContent = fmtNum(sd);
+    document.getElementById('sumC').textContent = fmtNum(sc);
+    const row = document.getElementById('sumRow');
+    row.style.color = (sd > 0 && Math.abs(sd - sc) < 0.005) ? 'var(--green)' : 'var(--slate-mid)';
+  };
+  debits.forEach(i => i.addEventListener('input', upd));
+  credits.forEach(i => i.addEventListener('input', upd));
+  upd();
+}
+
+function renderImpactGrid(ex) {
+  return `<div class="impact-grid${ex.wide ? ' wide' : ''}">
+    ${ex.years.map((y, i) => `
+      <div class="impact-cell">
+        <div class="impact-label">${y}</div>
+        <input type="text" class="amount-input impact-input" data-i="${i}" placeholder="Montant" autocomplete="off">
+      </div>`).join('')}
+  </div>
+  <div class="calc-hint">Astuce : tu peux encoder directement un calcul, par exemple <span style="font-family:var(--font-mono)">125*13,2</span> — le résultat est calculé pour toi.</div>`;
+}
+
+function gridField(f, i) {
+  if (f.options) {
+    return `<select class="form-select grid-input" data-i="${i}">
+      <option value="">— Choisis —</option>
+      ${f.options.map(o => `<option value="${esc(o)}">${esc(o)}</option>`).join('')}
+    </select>`;
+  }
+  if (f.kind === 'text') {
+    return `<input type="text" class="account-input grid-input" data-i="${i}" placeholder="${esc(f.placeholder || '00')}" autocomplete="off">`;
+  }
+  return `<input type="text" class="amount-input grid-input" data-i="${i}" placeholder="Montant" autocomplete="off">`;
+}
+
+function renderGrid(ex) {
+  return `<div class="impact-grid${ex.wide ? ' wide' : ''}">
+    ${ex.fields.map((f, i) => `
+      <div class="impact-cell" data-cell="${i}">
+        <div class="impact-label">${f.label}</div>
+        ${gridField(f, i)}
+      </div>`).join('')}
+  </div>`;
+}
+
+function renderExercise() {
+  const ex = EXERCISES[STATE.currentEx];
+  selectedExOption = null;
+  STATE.questionStartTime = Date.now();
+
+  let body = '';
+  if (ex.type === 'qcm') {
+    body = `<div class="qcm-list">
+      ${ex.options.map((o, i) => `
+        <div class="qcm-option" data-i="${i}" onclick="selectExOption(${i})">
+          <span class="qcm-letter">${String.fromCharCode(65 + i)}</span><span>${o}</span>
+        </div>`).join('')}
+    </div>`;
+  } else if (ex.type === 'numeric') {
+    body = `<div class="numeric-wrap">
+        <input type="text" class="amount-input" id="numericInput" placeholder="0,00" autocomplete="off">
+        <span class="unit">${ex.unit || ''}</span>
+      </div>
+      <div class="calc-hint">Astuce : tu peux encoder directement un calcul, par exemple <span style="font-family:var(--font-mono)">1250+340</span>.</div>`;
+  } else if (ex.type === 'entry') {
+    body = renderEntryTable(ex);
+  } else if (ex.type === 'impact') {
+    body = renderImpactGrid(ex);
+  } else if (ex.type === 'grid') {
+    body = renderGrid(ex);
+  }
+
+  document.getElementById('exerciseContent').innerHTML = `
+    <div class="card">
+      <div class="q-head">
+        <span class="q-badge ex">Exercice — question ${STATE.currentEx + 1} / ${CONFIG.NB_EXERCICES}</span>
+        <span class="q-points">${ex.points} point${ex.points > 1 ? 's' : ''} · plusieurs tentatives</span>
+      </div>
+      ${ex.context ? `<div class="q-context">${ex.context}</div>` : ''}
+      ${renderRecap(ex.recap)}
+      <div class="q-part">${ex.partie}</div>
+      <div class="q-text">${ex.text}</div>
+      ${body}
+      <div class="feedback" id="exFeedback"></div>
+      <div class="attempts" id="exAttempts"></div>
+      <div class="actions">
+        <button class="btn btn-primary" id="exCheckBtn" onclick="checkExercise()">Vérifier ma réponse</button>
+        <button class="btn btn-ghost" id="exSkipBtn" onclick="skipExercise()">Passer cette question</button>
+        <button class="btn btn-next" id="exNextBtn" style="display:none" onclick="nextExercise()">
+          ${STATE.currentEx + 1 < CONFIG.NB_EXERCICES ? 'Question suivante →' : "Terminer l'évaluation →"}
+        </button>
+      </div>
+    </div>`;
+  if (ex.type === 'entry') wireEntryTotals();
+  updateProgress();
+}
+
+function selectExOption(i) {
+  if (STATE.exAnswered[STATE.currentEx]) return;
+  selectedExOption = i;
+  document.querySelectorAll('#exerciseContent .qcm-option').forEach(el => {
+    el.classList.toggle('selected', Number(el.dataset.i) === i);
+  });
+}
+
+function lockExInputs() {
+  document.querySelectorAll('#exerciseContent input').forEach(inp => inp.disabled = true);
+  document.querySelectorAll('#exerciseContent select').forEach(sel => sel.disabled = true);
+  document.querySelectorAll('#exerciseContent .qcm-option').forEach(el => el.classList.add('locked'));
+}
+
+// ---------- Lecture des saisies ----------
+function readEntry(ex) {
+  const journalSelect = document.getElementById('journalSelect');
+  const journal = journalSelect ? journalSelect.value.trim() : '';
+  const lines = [];
+  for (let i = 0; i < ex.expectedLines.length; i++) {
+    const accEl = document.querySelector(`.entry-account[data-line="${i}"]`);
+    const debEl = document.querySelector(`.entry-debit[data-line="${i}"]`);
+    const creEl = document.querySelector(`.entry-credit[data-line="${i}"]`);
+    const account = (accEl && accEl.value ? accEl.value : '').trim();
+    const d = parseAmount(debEl ? debEl.value : '');
+    const c = parseAmount(creEl ? creEl.value : '');
+    lines.push({
+      account: account,
+      debit: isNaN(d) ? 0 : d,
+      credit: isNaN(c) ? 0 : c,
+      empty: account === '' && isNaN(d) && isNaN(c)
+    });
+  }
+  return { journal, lines };
+}
+
+function accountMatches(expected, given) {
+  if (given === '') return false;
+  if (Array.isArray(expected)) return expected.indexOf(given) !== -1;
+  return given === expected || given === String(parseInt(expected, 10));
+}
+
+// ---------- Validations ----------
+function validateEntry(ex) {
+  const read = readEntry(ex);
+  const filled = read.lines.filter(l => !l.empty);
+  let allCorrect = true;
+
+  if (ex.journal && read.journal !== ex.journal) allCorrect = false;
+  if (filled.length !== ex.expectedLines.length) allCorrect = false;
+
+  // Correction indépendante de l'ordre des lignes :
+  // chaque ligne attendue est recherchée parmi les lignes encodées.
+  const used = filled.map(() => false);
+  ex.expectedLines.forEach(exp => {
+    let found = -1;
+    for (let i = 0; i < filled.length; i++) {
+      if (used[i]) continue;
+      const l = filled[i];
+      const okAcc = accountMatches(exp.account, l.account);
+      const okD = Math.abs(l.debit - exp.debit) <= 0.50;
+      const okC = Math.abs(l.credit - exp.credit) <= 0.50;
+      if (okAcc && okD && okC) { found = i; break; }
+    }
+    if (found === -1) allCorrect = false; else used[found] = true;
+  });
+
+  const studentStr = (ex.journal ? `[${read.journal || '?'}] ` : '') +
+    read.lines.map(l => `${l.account || '—'} D:${l.debit || 0} C:${l.credit || 0}`).join(' | ');
+  const correctStr = (ex.journal ? `[${ex.journal}] ` : '') +
+    ex.expectedLines.map(l => `${Array.isArray(l.account) ? l.account.join('/') : l.account} D:${l.debit} C:${l.credit}`).join(' | ');
+
+  return {
+    correct: allCorrect,
+    studentStr, correctStr,
+    memo: { type: 'entry', journal: read.journal, lines: read.lines }
+  };
+}
+
+function validateImpact(ex) {
+  let allCorrect = true;
+  const pairs = [], correctParts = [];
+  for (let i = 0; i < ex.years.length; i++) {
+    const el = document.querySelector(`.impact-input[data-i="${i}"]`);
+    const raw = el ? el.value : '';
+    const val = parseAmount(raw);
+    const exp = ex.answers[i];
+    if (isNaN(val) || Math.abs(val - exp) > (ex.tolerance || 0.5)) allCorrect = false;
+    pairs.push({ label: ex.years[i], value: isNaN(val) ? '' : fmtNum(val) });
+    correctParts.push(`${ex.years[i]}:${exp}`);
+  }
+  return {
+    correct: allCorrect,
+    studentStr: pairs.map(p => `${p.label}:${p.value || '—'}`).join(' | '),
+    correctStr: correctParts.join(' | '),
+    memo: { type: 'impact', pairs }
+  };
+}
+
+function validateGrid(ex) {
+  let allCorrect = true;
+  const pairs = [], correctParts = [], wrong = [];
+  ex.fields.forEach((f, i) => {
+    const el = document.querySelector(`.grid-input[data-i="${i}"]`);
+    const raw = el ? el.value : '';
+    let ok;
+    if (f.options) {
+      ok = (raw === f.answer);
+      pairs.push({ label: f.label, value: raw });
+    } else if (f.kind === 'text') {
+      const given = String(raw).trim().replace(/\s/g, '');
+      const accepted = f.answers || [f.answer];
+      ok = accepted.indexOf(given) !== -1;
+      pairs.push({ label: f.label, value: given });
+    } else {
+      const val = parseAmount(raw);
+      ok = !isNaN(val) && Math.abs(val - f.answer) <= (f.tolerance || 0.5);
+      pairs.push({ label: f.label, value: isNaN(val) ? '' : fmtNum(val) });
+    }
+    if (!ok) { allCorrect = false; wrong.push(i); }
+    correctParts.push(`${f.label}:${f.answer}`);
+  });
+  const okCount = ex.fields.length - wrong.length;
+  return {
+    correct: allCorrect,
+    wrong: wrong,
+    okCount: okCount,
+    total: ex.fields.length,
+    studentStr: (ex.reveal ? `[${okCount}/${ex.fields.length} corrects] ` : '') +
+      pairs.map(p => `${p.label}:${p.value || '—'}`).join(' | '),
+    correctStr: correctParts.join(' | '),
+    memo: { type: 'grid', pairs }
+  };
+}
+
+function isBlank(ex) {
+  if (ex.type === 'numeric') return isNaN(parseAmount(document.getElementById('numericInput').value));
+  if (ex.type === 'impact') {
+    return Array.prototype.every.call(document.querySelectorAll('.impact-input'), el => el.value.trim() === '');
+  }
+  if (ex.type === 'grid') {
+    return Array.prototype.every.call(document.querySelectorAll('.grid-input'), el => el.value.trim() === '');
+  }
+  if (ex.type === 'entry') {
+    const r = readEntry(ex);
+    return r.journal === '' && r.lines.every(l => l.empty);
+  }
+  return false;
+}
+
+function checkExercise() {
+  const ex = EXERCISES[STATE.currentEx];
+  if (STATE.exAnswered[STATE.currentEx]) return;
+
+  const fb = document.getElementById('exFeedback');
+
+  if (ex.type === 'qcm' && selectedExOption === null) {
+    fb.className = 'feedback warn';
+    fb.textContent = 'Choisis une réponse avant de vérifier.';
+    return;
+  }
+  if (ex.type !== 'qcm' && isBlank(ex)) {
+    fb.className = 'feedback warn';
+    fb.textContent = 'Complète ta réponse avant de vérifier.';
+    return;
+  }
+
+  let result = null;
+  if (ex.type === 'qcm') {
+    result = {
+      correct: selectedExOption === ex.correct,
+      studentStr: ex.options[selectedExOption],
+      correctStr: ex.options[ex.correct],
+      memo: { type: 'qcm', value: ex.options[selectedExOption] }
+    };
+  } else if (ex.type === 'numeric') {
+    const val = parseAmount(document.getElementById('numericInput').value);
+    result = {
+      correct: Math.abs(val - ex.answer) <= (ex.tolerance || 0.01),
+      studentStr: String(val),
+      correctStr: String(ex.answer),
+      memo: { type: 'numeric', value: fmtNum(val) + (ex.unit ? ' ' + ex.unit : '') }
+    };
+  } else if (ex.type === 'entry') {
+    result = validateEntry(ex);
+  } else if (ex.type === 'impact') {
+    result = validateImpact(ex);
+  } else if (ex.type === 'grid') {
+    result = validateGrid(ex);
+  }
+
+  STATE.exAttempts[STATE.currentEx]++;
+  const attempt = STATE.exAttempts[STATE.currentEx];
+  const timeTaken = Math.round((Date.now() - STATE.questionStartTime) / 1000);
+
+  // Questions « tableau » : deux tentatives, cases fausses signalées,
+  // notation au nombre de réponses correctes.
+  const isFinalTry = ex.reveal && attempt >= 2;
+  let points = 0;
+  if (ex.reveal) {
+    points = (result.correct || isFinalTry)
+      ? Math.floor(result.okCount / result.total * ex.points * 2) / 2
+      : 0;
+  } else {
+    points = result.correct ? ex.points : 0;
+  }
+
+  // mémorisation pour les rappels à l'écran (jamais la correction)
+  STATE.answers[ex.id] = Object.assign({}, result.memo, {
+    partie: ex.partie, correct: result.correct, skipped: false,
+    score: ex.reveal ? { ok: result.okCount, total: result.total } : null
+  });
+  STATE.lastGrid = ex.reveal ? { idx: STATE.currentEx, points: Math.floor(result.okCount / result.total * ex.points * 2) / 2, ok: result.okCount, total: result.total } : null;
+
+  sendAnswer({
+    volet: 'Exercice',
+    partie: ex.partie,
+    question: ex.text,
+    reponse_eleve: result.studentStr,
+    reponse_correcte: result.correctStr,
+    points: points,
+    points_max: ex.points,
+    tentative: attempt,
+    temps_secondes: timeTaken
+  });
+
+  // marquage des cases fausses (uniquement pour les grandes grilles)
+  if (ex.reveal) {
+    document.querySelectorAll('#exerciseContent .impact-cell').forEach(c => c.classList.remove('field-ko'));
+    if (!result.correct) {
+      result.wrong.forEach(i => {
+        const c = document.querySelector(`#exerciseContent .impact-cell[data-cell="${i}"]`);
+        if (c) c.classList.add('field-ko');
+      });
+    }
+  }
+
+  const finish = () => {
+    lockExInputs();
+    document.getElementById('exCheckBtn').style.display = 'none';
+    document.getElementById('exSkipBtn').style.display = 'none';
+    document.getElementById('exNextBtn').style.display = 'inline-block';
+  };
+
+  if (result.correct) {
+    STATE.exAnswered[STATE.currentEx] = true;
+    STATE.exPoints = Math.round((STATE.exPoints + points) * 2) / 2;
+    fb.className = 'feedback ok';
+    fb.textContent = `✓ Correct — ${fmtPts(points)} point${points > 1 ? 's' : ''}.`;
+    finish();
+  } else if (ex.reveal && !isFinalTry) {
+    fb.className = 'feedback ko';
+    fb.textContent = `✗ ${result.wrong.length} réponse${result.wrong.length > 1 ? 's' : ''} sur ${result.total} ${result.wrong.length > 1 ? 'sont mal placées' : 'est mal placée'} : ${result.wrong.length > 1 ? 'elles sont surlignées' : 'elle est surlignée'} en rouge. Corrige-${result.wrong.length > 1 ? 'les' : 'la'} — il te reste une seule tentative.`;
+    document.getElementById('exCheckBtn').textContent = 'Vérifier (dernière tentative)';
+  } else if (ex.reveal && isFinalTry) {
+    STATE.exAnswered[STATE.currentEx] = true;
+    STATE.exPoints = Math.round((STATE.exPoints + points) * 2) / 2;
+    fb.className = points > 0 ? 'feedback warn' : 'feedback ko';
+    fb.textContent = `Terminé : ${result.okCount} réponse${result.okCount > 1 ? 's' : ''} correcte${result.okCount > 1 ? 's' : ''} sur ${result.total} — ${fmtPts(points)} point${points > 1 ? 's' : ''} sur ${ex.points}. Les cases encore fausses restent surlignées : note-les pour la correction en classe.`;
+    finish();
+  } else {
+    fb.className = 'feedback ko';
+    fb.textContent = "✗ Ce n'est pas correct. Reprends ton raisonnement et réessaie — ou passe à la suivante.";
+  }
+  document.getElementById('exAttempts').textContent = `Tentative${attempt > 1 ? 's' : ''} : ${attempt}`;
+  updateProgress();
+}
+
+function skipExercise() {
+  const ex = EXERCISES[STATE.currentEx];
+  if (STATE.exAnswered[STATE.currentEx]) return;
+  const timeTaken = Math.round((Date.now() - STATE.questionStartTime) / 1000);
+
+  STATE.exAnswered[STATE.currentEx] = true;
+
+  // une grande grille déjà tentée conserve ses points partiels
+  let skipPoints = 0;
+  if (ex.reveal && STATE.lastGrid && STATE.lastGrid.idx === STATE.currentEx) {
+    skipPoints = STATE.lastGrid.points;
+    STATE.exPoints = Math.round((STATE.exPoints + skipPoints) * 2) / 2;
+  }
+
+  // on conserve ce qui avait éventuellement été encodé, pour les rappels
+  let memo = { type: ex.type };
+  if (ex.type === 'entry') { const r = readEntry(ex); memo = { type: 'entry', journal: r.journal, lines: r.lines }; }
+  else if (ex.type === 'impact') {
+    memo = { type: 'impact', pairs: ex.years.map((y, i) => {
+      const el = document.querySelector(`.impact-input[data-i="${i}"]`);
+      const v = parseAmount(el ? el.value : '');
+      return { label: y, value: isNaN(v) ? '' : fmtNum(v) };
+    }) };
+  } else if (ex.type === 'grid') {
+    memo = { type: 'grid', pairs: ex.fields.map((f, i) => {
+      const el = document.querySelector(`.grid-input[data-i="${i}"]`);
+      const raw = el ? el.value : '';
+      if (f.options) return { label: f.label, value: raw };
+      const v = parseAmount(raw);
+      return { label: f.label, value: isNaN(v) ? '' : fmtNum(v) };
+    }) };
+  } else if (ex.type === 'numeric') {
+    const v = parseAmount(document.getElementById('numericInput').value);
+    memo = { type: 'numeric', value: isNaN(v) ? '' : fmtNum(v) + (ex.unit ? ' ' + ex.unit : '') };
+  } else if (ex.type === 'qcm') {
+    memo = { type: 'qcm', value: selectedExOption === null ? '—' : ex.options[selectedExOption] };
+  }
+  STATE.answers[ex.id] = Object.assign({}, memo, { partie: ex.partie, correct: false, skipped: true });
+
+  sendAnswer({
+    volet: 'Exercice',
+    partie: ex.partie,
+    question: ex.text,
+    reponse_eleve: '[Passé]',
+    reponse_correcte: '',
+    points: skipPoints,
+    points_max: ex.points,
+    tentative: STATE.exAttempts[STATE.currentEx] + 1,
+    temps_secondes: timeTaken
+  });
+
+  const fb = document.getElementById('exFeedback');
+  fb.className = 'feedback warn';
+  fb.textContent = skipPoints > 0
+    ? `Question passée — tu conserves ${fmtPts(skipPoints)} point${skipPoints > 1 ? 's' : ''} pour les réponses déjà correctes. Note la question : elle sera reprise en classe.`
+    : 'Question passée. Note-la : elle sera reprise lors de la correction en classe.';
+  lockExInputs();
+  document.getElementById('exCheckBtn').style.display = 'none';
+  document.getElementById('exSkipBtn').style.display = 'none';
+  document.getElementById('exNextBtn').style.display = 'inline-block';
+  updateProgress();
+}
+
+function nextExercise() {
+  if (STATE.currentEx + 1 < CONFIG.NB_EXERCICES) {
+    STATE.currentEx++;
+    renderExercise();
+  } else {
+    finishEvaluation();
+  }
+}
+
+// ============================================================
+// FIN DE L'ÉVALUATION
+// ============================================================
+function finishEvaluation() {
+  const exTotalTime = Math.round((Date.now() - exStartTime) / 1000);
+  const totalTime = STATE.elapsed;
+  const totalPoints = STATE.quizPoints + STATE.exPoints;
+
+  sendAnswer({
+    volet: 'Exercice',
+    partie: 'TOTAL — Exercices',
+    question: '', reponse_eleve: '', reponse_correcte: '',
+    points: STATE.exPoints,
+    points_max: 40,
+    tentative: 1,
+    temps_secondes: exTotalTime
+  });
+
+  sendAnswer({
+    volet: 'Évaluation',
+    partie: 'TOTAL — Évaluation',
+    question: '', reponse_eleve: '', reponse_correcte: '',
+    points: totalPoints,
+    points_max: CONFIG.POINTS_MAX,
+    tentative: 1,
+    temps_secondes: totalTime
+  });
+
+  postData({ action: 'complete_eval', email: STATE.email, app: CONFIG.APP_NAME });
+
+  if (STATE.timerInterval) clearInterval(STATE.timerInterval);
+
+  document.getElementById('totalScore').textContent = fmtPts(totalPoints);
+  document.getElementById('quizScore').textContent = `${STATE.quizPoints} / 10`;
+  document.getElementById('exScore').textContent = `${fmtPts(STATE.exPoints)} / 40`;
+  document.getElementById('totalTime').textContent = fmtTime(totalTime);
+  document.getElementById('progressFill').style.width = '100%';
+  showScreen('screenSummary');
+}
+</script>
+</body>
+</html>
